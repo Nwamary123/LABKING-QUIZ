@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PHY 101 · FUASK</title>
+<style>
+body{margin:0;background:#070d24;color:#eef2ff;font:16px/1.7 system-ui,sans-serif}header{background:linear-gradient(135deg,#0891b2,#4f46e5);padding:22px 16px;font-size:20px;font-weight:700}main{max-width:640px;margin:auto;padding:16px}
+.c{box-sizing:border-box;display:block;width:100%;text-align:left;background:#101c44;border:1px solid #24336a;border-radius:16px;padding:15px;margin:0 0 12px;color:inherit;font:inherit;text-decoration:none}
+.ok{border-color:#35d08a;background:#0f3b30}.no{border-color:#ff6b74;background:#3d1724}input,textarea{box-sizing:border-box;width:100%;padding:13px;margin:6px 0;border-radius:12px;background:#0c1638;color:#fff;font:inherit}img{max-width:100%}h3{margin:4px 0}
+</style></head><body><header>🔭 PHY 101 · General Physics I</header><main id="app"></main>
+<script>
+const app=document.getElementById('app'),$=i=>document.getElementById(i);
+const show=h=>{app.innerHTML=h;scrollTo(0,0)},btn=(t,f)=>`<button class="c" onclick="${f}">${t}</button>`;
+const S=[['📏 Quantities and dimensions','Fundamental: length (L), mass (M), time (T), electric current (I), temperature (Θ), amount (N), luminous intensity (J). Derived quantities come from these: velocity LT⁻¹, acceleration LT⁻², force MLT⁻², energy ML²T⁻², pressure ML⁻¹T⁻². Dimensions help you check a formula: both sides must match.'],
+['📍 Coordinates','Cartesian: a point is (x, y), or (x, y, z) in space. x is the abscissa and y the ordinate. Polar: a point is (r, θ). Links: x = r cos θ, y = r sin θ, r² = x² + y².'],
+['🏃 Motion','Speed: distance ÷ time. Velocity: displacement ÷ time (has direction). Acceleration: change in velocity ÷ time. For uniform acceleration: v = u + at, s = ut + ½at², v² = u² + 2as. Free fall uses g = 9.8 m/s².'],
+['🍎 Newton and momentum','1st law: a body stays at rest or uniform motion unless a force acts. 2nd: force = rate of change of momentum, F = ma for constant mass. 3rd: action and reaction are equal and opposite. Momentum p = mv is conserved when no external force acts.'],
+['⚡ Work and energy','W = F × s. Kinetic energy = ½mv². Potential energy = mgh. Power = work ÷ time. Work done on a body equals its change in kinetic energy (no friction).'],
+['🌀 Rotation','Torque Γ = force × perpendicular distance; it causes rotation. Couple: two equal opposite forces, torque = P × 2r; work = Γθ. Γ = Iα. Angular momentum L = Iω. Rotational energy = ½Iω². I = Σmr².'],
+['🩰 Conservation of angular momentum','With no external torque, Iω stays constant. A diver or skater who pulls in the arms reduces I, so ω increases and they spin faster.'],
+['🪐 Gravitation','F = GMm ÷ r², G = 6.67×10⁻¹¹ N m² kg⁻². Kepler: (1) orbits are ellipses with the Sun at a focus; (2) equal areas in equal times; (3) T² is proportional to r³. Escape velocity of Earth is about 11.2 km/s.'],
+['🧱 Elasticity','Young’s modulus: tensile stress ÷ tensile strain. Bulk: pressure change ÷ volume strain. Shear (rigidity): shear stress ÷ shear strain. Cohesion attracts like molecules; adhesion attracts unlike ones.']];
+const O=`
+Who formulated the laws of planetary motion?|Isaac Newton|Galileo|Johannes Kepler|Archimedes|2|Kepler used observations to state three laws describing how planets move round the Sun. Newton later explained them with gravitation.
+The dimension of pressure is|MLT⁻²|ML⁻¹T⁻²|ML²T⁻²|ML⁻²T⁻²|1|Pressure = force ÷ area = MLT⁻² ÷ L² = ML⁻¹T⁻².
+The SI unit of work, heat and energy is the|Watt|Newton|Pascal|Joule|3|All are forms of energy, measured in joules. 1 J = 1 N m. The watt is the unit of power.
+How many laws of planetary motion did Kepler state?|Two|Three|Four|One|1|Ellipses, equal areas, and T² proportional to r³.
+The minimum speed to escape a planet’s gravity is the|Orbital velocity|Terminal velocity|Escape velocity|Angular velocity|2|At this speed the kinetic energy is enough to overcome the gravitational pull without more propulsion.
+The powers to which fundamental quantities are raised give the|Dimensions|Units|Constants|Vectors|0|For force, MLT⁻², the powers 1, 1 and −2 are its dimensions.
+6.67×10⁻¹¹ N m² kg⁻² is the value of|g|Planck’s constant|The gravitational constant G|Escape velocity|2|G is the same everywhere in the universe, unlike g which varies with place.
+The product of mass and velocity is|Force|Momentum|Work|Power|1|p = mv. It is a vector in the direction of the velocity.
+An orbit is an ellipse with the Sun at one focus. This is Kepler’s|Second law|Third law|First law|Fourth law|2|The first law gives the shape of the orbit.
+For every action there is an equal and opposite reaction is Newton’s|First law|Second law|Law of gravitation|Third law|3|The two forces act on different bodies, so they do not cancel each other.
+The dimension of G is|M⁻¹L³T⁻²|ML³T⁻²|M⁻²L³T⁻²|M⁻¹L²T⁻²|0|From F = GMm/r², G = Fr²/(Mm) = (MLT⁻²)(L²)/M² = M⁻¹L³T⁻².
+A body is displaced 9.5 m in 11 s. Its velocity is|0.84 m/s|0.86 m/s|1.16 m/s|104.5 m/s|1|v = displacement ÷ time = 9.5 ÷ 11 = 0.864, about 0.86 m/s.
+The formula for angular momentum is|mv|Iα|Iω|½Iω²|2|L = Iω is the rotational version of p = mv. Iα is torque and ½Iω² is rotational energy.
+Energy stored because of position or strain is|Kinetic|Potential|Heat|Sound|1|A raised book and a stretched spring both store potential energy.
+A skater pulls in her arms. Her angular velocity|Decreases|Stays equal|Becomes zero|Increases|3|No external torque acts, so Iω is constant. Pulling in the arms lowers I, so ω must rise.
+The point (3, 4) has polar distance r equal to|7|5|1|25|1|r = √(x² + y²) = √(9 + 16) = 5.
+The rotational analogue of force is|Torque|Mass|Momentum|Energy|0|Force causes linear acceleration (F = ma); torque causes angular acceleration (Γ = Iα).`.trim().split('\n').map(l=>l.split('|'));
+const E=[
+['1a. List five fundamental and five derived quantities with their dimensions.','<b>Fundamental:</b> length L, mass M, time T, electric current I, temperature Θ.<br><b>Derived:</b><br>Area = length × length = L²<br>Velocity = length ÷ time = LT⁻¹<br>Acceleration = velocity ÷ time = LT⁻²<br>Force = mass × acceleration = MLT⁻²<br>Energy = force × distance = ML²T⁻²<br>In the exam, draw these as a table.'],
+['2a. State the law of conservation of momentum and prove m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂.','<b>Law:</b> in a system with no external force, total momentum stays constant.<br><b>Proof:</b> two bodies collide for time t.<br>Force on body 2 from body 1: F = m₂(v₂ − u₂)/t.<br>Force on body 1 from body 2: m₁(v₁ − u₁)/t.<br>By Newton’s third law they are equal and opposite:<br>m₁(v₁ − u₁)/t = −m₂(v₂ − u₂)/t<br>Cancel t: m₁v₁ − m₁u₁ = −m₂v₂ + m₂u₂<br>Rearrange: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂.'],
+['2b. Show that rotational kinetic energy E = ½Iω², where I is the moment of inertia.','Think of a rigid body as many small particles.<br>A particle of mass m at distance r moves with speed v = ωr.<br>Its energy is ½mv² = ½mr²ω².<br>All particles share the same ω, so adding them: E = ½(Σmr²)ω².<br>Σmr² is the moment of inertia I, which plays the role that mass plays in linear motion.<br>So E = ½Iω².'],
+['2c. State Newton’s law of gravitation and show how F = GMm/r² arises.','Every particle attracts every other with a force directly proportional to the product of their masses and inversely proportional to the square of the distance between them.<br>F ∝ Mm and F ∝ 1/r².<br>Combine: F ∝ Mm/r².<br>Introduce the constant of proportionality G: F = GMm/r².'],
+['3a–b. Define speed, velocity, uniform velocity, acceleration, uniform acceleration, and state Newton’s three laws.','Speed: rate of change of distance.<br>Velocity: rate of change of displacement.<br>Uniform velocity: equal displacements in equal times, in one direction.<br>Acceleration: rate of change of velocity.<br>Uniform acceleration: velocity changes by equal amounts in equal times.<br>Laws: (1) a body remains at rest or in uniform straight motion unless acted on by a force. (2) The rate of change of momentum is proportional to the force and in its direction. (3) Action and reaction are equal and opposite.'],
+['3c. Derive the three equations of motion.','<b>First:</b> acceleration a = (v − u)/t, so at = v − u, and v = u + at.<br><b>Second:</b> with uniform acceleration, average velocity = (u + v)/2. s = average velocity × time = (u + v)t/2. Put v = u + at: s = (2u + at)t/2 = ut + ½at².<br><b>Third:</b> from the first, t = (v − u)/a. Put into s = (u + v)t/2: s = (v + u)(v − u)/2a. So 2as = v² − u², giving v² = u² + 2as.'],
+['4a and 4c. Define work, kinetic energy, potential energy, power, the three moduli, cohesion and adhesion.','Work: force × distance in the direction of the force, W = Fs.<br>Kinetic energy: energy of motion, ½mv².<br>Potential energy: energy of position, mgh.<br>Power: rate of doing work, P = W/t.<br>Young’s modulus = (F/A) ÷ (e/L).<br>Bulk modulus = pressure change ÷ (volume change/original volume).<br>Shear modulus = shear stress ÷ shear strain.<br>Cohesive force: attraction between like molecules. Adhesive force: between unlike molecules.'],
+['Notes example: angular momentum of the Earth (mass 6×10²⁴ kg, radius 6.4×10⁶ m, uniform sphere).','For a uniform sphere I = ⅖MR² = 0.4 × 6×10²⁴ × (6.4×10⁶)² = 9.8×10³⁷ kg m².<br>One turn takes 24 h = 86400 s, so ω = 2π/86400 = 7.27×10⁻⁵ rad/s.<br>L = Iω = about 7.1×10³³ kg m²/s.']];
+const K=[
+['A stone is dropped from a 50 m tower as another is thrown up from the foot at 25 m/s. Find the time they cross and the distance from the top. (g = 9.8)',[2,19.6],['Dropped stone falls d₁ = ½gt².','Thrown stone rises d₂ = 25t − ½gt².','They cross when d₁ + d₂ = 50.','The ½gt² terms cancel: 25t = 50, so t = 2 s.','Distance from top = ½ × 9.8 × 2² = 19.6 m.','Check: the lower stone rose 50 − 19.6 = 30.4 m, and 25×2 − 19.6 = 30.4 ✔']],
+['A 4 kg body at rest is pushed by 2 N on a smooth table for 6 s. Find the work done.',[18],['Acceleration a = F/m = 2/4 = 0.5 m/s².','Distance s = ut + ½at² = 0 + ½ × 0.5 × 36 = 9 m.','Work = F × s = 2 × 9 = 18 J.','Check with energy: v = u + at = 3 m/s.','Change in kinetic energy = ½ × 4 × 3² − 0 = 18 J. So work = change in KE ✔']],
+['G = 6.67×10⁻⁸ dyne cm² g⁻². In SI it is 6.67×10 to what power?',[-11],['1 dyne = 10⁻⁵ N.','1 cm² = 10⁻⁴ m².','1 g⁻² = (10⁻³ kg)⁻² = 10⁶ kg⁻².','Multiply the factors: 10⁻⁵ × 10⁻⁴ × 10⁶ = 10⁻³.','G = 6.67×10⁻⁸ × 10⁻³ = 6.67×10⁻¹¹ N m² kg⁻².']],
+['A couple of two 2 N forces acts on a wheel of radius 0.5 m for 10 revolutions. Find the torque and the work done.',[2,125.66],['Torque of a couple = force × distance between the forces = P × 2r.','= 2 × (2 × 0.5) = 2 N m.','Change revolutions to radians: θ = 10 × 2π = 20π.','Work = torque × angle = 2 × 20π = 125.66 J.']],
+['A solid cylinder (radius 0.1 m, mass 50 kg) is pulled by a rope with 20 N. Find the torque and angular acceleration.',[2,8],['Torque = force × radius = 20 × 0.1 = 2 N m.','For a solid cylinder I = ½MR² = ½ × 50 × 0.01 = 0.25 kg m².','Γ = Iα, so α = Γ/I.','α = 2 / 0.25 = 8 rad/s².']],
+['The Earth shrinks to half its radius with the same mass. How long is one day, in hours?',[6],['No external torque, so Iω is constant.','I is proportional to R². Half the radius gives one quarter of I.','So ω becomes 4 times bigger.','Period = 2π/ω, so it becomes one quarter.','24 ÷ 4 = 6 hours.']]];
+function home(){show(`<h2>Ready for physics? 👋</h2>${btn('📖 Summary','summary()')}${btn('🎯 '+O.length+' objectives','start()')}${btn('✍️ Essays and past questions','essay(0)')}${btn('🧮 Calculations','calc(0)')}<a class="c" href="./">← Home</a>`)}
+function summary(){show(S.map(x=>`<div class="c"><h3>${x[0]}</h3>${x[1]}</div>`).join('')+btn('Back','home()'))}
+let i,n;
+function start(){i=0;n=0;ask()}
+function ask(){const q=O[i];show(`<p>Question ${i+1} / ${O.length} · Score ${n}</p><div class="c"><h3>${q[0]}</h3></div>${[0,1,2,3].map(k=>`<button class="c o" onclick="pick(${k})"><b>${'ABCD'[k]}.</b> ${q[k+1]}</button>`).join('')}<div id="r"></div>${btn('Exit','home()')}`)}
+function pick(k){const q=O[i],a=+q[5];if(k===a)n++;document.querySelectorAll('.o').forEach((b,j)=>{b.disabled=true;if(j===a)b.classList.add('ok');else if(j===k)b.classList.add('no')});
+$('r').innerHTML=`<div class="c"><h3>${k===a?'✅ Correct':'❌ Answer: '+'ABCD'[a]}</h3>${q[6]}</div>${btn('Next →','next()')}`}
+function next(){if(++i<O.length)return ask();show(`<div class="c ok"><h2>You scored ${n} / ${O.length}</h2></div>${btn('Back','home()')}`)}
+function essay(j){show(`<p>${j+1} of ${E.length}</p><div class="c"><h3>${E[j][0]}</h3></div><textarea rows="9" placeholder="Type your answer, or work on paper"></textarea><button class="c" onclick="$('a').hidden=false">Submit</button><div id="a" class="c ok" hidden>${E[j][1]}</div>${j<E.length-1?btn('Next →',`essay(${j+1})`):''}${btn('Back','home()')}`)}
+function calc(j){const q=K[j];show(`<p>${j+1} of ${K.length}</p><div class="c"><h3>${q[0]}</h3></div><p>Work on paper. You may snap it to view here (it is not marked).</p><input type="file" accept="image/*" id="f"><img id="im"><input id="v" placeholder="Numbers only, in the order asked"><button class="c" id="s">Submit</button><div id="r"></div>${j<K.length-1?btn('Next →',`calc(${j+1})`):''}${btn('Back','home()')}`);
+$('f').onchange=e=>{if(e.target.files[0])$('im').src=URL.createObjectURL(e.target.files[0])};
+$('s').onclick=()=>{const a=($('v').value.replace(/−/g,'-').match(/-?\d+(\.\d+)?/g)||[]).map(Number);if(!a.length)return $('r').innerHTML='<p>Type your answer first.</p>';
+const ok=a.length===q[1].length&&a.every((x,k)=>Math.abs(x-q[1][k])<=Math.abs(q[1][k])*.01);
+$('r').innerHTML=`<div class="c ${ok?'ok':'no'}">${ok?'✅ Correct':'❌ Not yet'}</div><div class="c">${q[2].map((s,k)=>`<p><b>Step ${k+1}.</b> ${s}</p>`).join('')}</div>`}}
+home();
+</script></body></html>
