@@ -1,1 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FUASK Health Study Community</title>
+<style>
+:root{--bg:#f3f6fc;--card:#fff;--ink:#0d1830;--mute:#56627e;--blue:#1b56d6;--line:#dbe2f0;--ok:#0c7a4b;--bad:#b4232c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#070d1f;--card:#101c3d;--ink:#eef2ff;--mute:#a7b3d4;--blue:#3b7bff;--line:#24345f;--ok:#52d69a;--bad:#ff8a90;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding-bottom:80px}
+header{background:#0b2a6f;color:#fff;padding:14px 16px;font-weight:700}
+main{max-width:640px;margin:auto;padding:16px}
+.c{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px;color:inherit;font:inherit}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g .c{margin:0}
+button{cursor:pointer}button:disabled{cursor:default;opacity:.65}
+.b{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px;width:100%;font:600 16px system-ui;margin:6px 0}
+input,select,textarea{width:100%;padding:12px;margin:5px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+input[type=checkbox]{width:auto;margin-right:8px}
+nav[hidden]{display:none}nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line)}
+nav button{flex:1;background:none;border:0;color:var(--mute);padding:16px;font:inherit}
+.m{color:var(--mute);font-size:14px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+</style></head><body>
+<header>FUASK Health Study Community</header><main id="app">Loading…</main>
+<nav id="nav" hidden><button onclick="home()">Home</button><button onclick="support()">Support</button><button onclick="profile()">Profile</button></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const WA_GROUP="",WA_CHANNEL="";
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+let sb,user,tick;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const show=h=>{clearInterval(tick);app.innerHTML=h;scrollTo(0,0)};
+const card=(t,d,f)=>`<button class="c" onclick="${f}"><b>${t}</b><div class="m">${d}</div></button>`;
 
+function auth(up){nav.hidden=true;show(`<h2>${up?'Create your account':'Welcome back'}</h2>
+${up?'<input id="n" placeholder="Full name"><input id="d" placeholder="Department">':''}
+<input id="e" type="email" placeholder="Email"><input id="p" type="password" placeholder="Password (at least 6 characters)">
+<button class="b" id="go">${up?'Sign up':'Log in'}</button><p id="msg" class="bad"></p>
+<button class="c" onclick="auth(${!up})">${up?'I already have an account':'New here? Sign up'}</button>
+<p class="m">by LabKing</p>`);
+document.getElementById('go').onclick=async ev=>{
+ const v=id=>document.getElementById(id)?.value.trim(),msg=document.getElementById('msg');
+ if(!v('e')||!v('p')||(up&&(!v('n')||!v('d'))))return msg.textContent='Please fill in every box.';
+ ev.target.disabled=true;
+ try{const r=up?await sb.auth.signUp({email:v('e'),password:v('p'),options:{data:{name:v('n'),dept:v('d')}}}):await sb.auth.signInWithPassword({email:v('e'),password:v('p')});
+  if(r.error)throw r.error;if(!r.data.session)throw Error('Check your email, then log in.');
+  user=r.data.user;nav.hidden=false;up?welcome():home()}
+ catch(x){msg.textContent=x.message;ev.target.disabled=false}}}
+
+function welcome(){show(`<div class="c"><h2>A word from LabKing</h2>
+<p>Welcome. You are not here just to click answers. You are here to understand, practise and walk into that exam hall prepared.</p>
+<p><b>What to expect:</b> short summaries, objective questions, essay questions with marking guides, past questions and timed mock exams.</p>
+<p><b>Take it seriously:</b> your first-year grades are the foundation of your CGPA. Try each question before you look at the answer. A little work every day beats one long night before the exam.</p>
+<p>You can do this. — LabKing</p></div><button class="b" onclick="home()">Start studying</button>`)}
+
+function home(){nav.hidden=false;show(`<h2>Hello, ${esc(user.user_metadata.name?.split(' ')[0])} 👋</h2><p class="m">100 Level · First semester</p><div class="g">
+${card('MTH 101','Elementary Mathematics I','course()')}
+${['BIO 101','BIO 107','CHM 101','CHM 107','PHY 101','PHY 107','STA 111','COS 101'].map(c=>`<button class="c" disabled><b>${c}</b><div class="m">Opening soon</div></button>`).join('')}</div>`)}
+
+function course(){show(`<h2>MTH 101</h2>${card('Summary','Key points to revise','summary()')}${card('Objectives',O.length+' questions with explanations','quiz(shuffle(O),false)')}${card('Essays',E.length+' practice questions','essays(E,&quot;Practice essays&quot;)')}${card('Past questions','2025/2026 examination','essays(P,&quot;2025/2026 past questions · answer any four&quot;)')}${card('Mock exam','20 objectives · 20 minutes','quiz(shuffle(O).slice(0,20),true)')}`)}
+
+const S=[['Sets','n(A∪B)=n(A)+n(B)−n(A∩B). For three sets, add the singles, subtract the pairs, add the triple. A−B means in A but not B. AΔB means in exactly one. A set of n elements has 2ⁿ subsets.'],
+['Quadratics','x = [−b ± √(b²−4ac)] / 2a. Sum of roots −b/a, product c/a. To complete the square, make the x² coefficient 1, then add (half the x coefficient)² to both sides.'],
+['Binomial theorem','General term: T(r+1) = nCr aⁿ⁻ʳ bʳ. There are n+1 terms. If n is even, there is one middle term; if odd, two.'],
+['Complex numbers','i² = −1. |a+bi| = √(a²+b²). In polar form, multiply moduli and add angles; divide moduli and subtract angles. Roots are spaced 360°/n apart.'],
+['Sequences','AP: Tn = a+(n−1)d, Sn = n/2[2a+(n−1)d]. GP: Tn = arⁿ⁻¹, Sn = a(rⁿ−1)/(r−1). If |r|<1, S∞ = a/(1−r).'],
+['Trigonometry','sin30=½, cos30=√3/2, tan45=1, tan60=√3. sin²θ+cos²θ=1. π radians = 180°.']];
+function summary(){show('<h2>Summary</h2>'+S.map(s=>`<div class="c"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')+'<button class="b" onclick="course()">Back</button>')}
+
+// question | correct | wrong|wrong|wrong | explanation
+const O=`A={1,2,3}, B={3,4}. A∪B is;{1,2,3,4};{3};{1,2};{1,2,3,3,4};Union takes every element once.
+n(A)=12, n(B)=9, n(A∩B)=4. n(A∪B) is;17;21;25;13;12+9−4=17.
+Number of subsets of a 4-element set;16;8;4;12;2⁴=16.
+Roots of x²−5x+6=0;2, 3;−2, −3;1, 6;−1, 6;(x−2)(x−3)=0.
+Discriminant of 2x²+8x+3=0;40;88;58;24;64−24=40.
+Sum of roots of 3x²−12x+5=0;4;−4;5/3;12;−b/a=12/3.
+x²+6x equals;(x+3)²−9;(x+3)²+9;(x+6)²−36;(x−3)²−9;Half of 6 is 3; subtract 9.
+Coefficient of x² in (1+x)⁵;10;5;20;25;5C2=10.
+Number of terms in (a+b)⁸;9;8;7;16;n+1 terms.
+Middle term of (x+y)⁴;6x²y²;4x³y;4xy³;x²y²;4C2=6.
+i²³ equals;−i;i;1;−1;i²³=i³.
+|3+4i| equals;5;7;25;1;√(9+16).
+(2+i)(2−i) equals;5;3;4−i;4+i;4−i²=5.
+Argument of 1+i;45°;30°;60°;90°;tan θ=1.
+10th term of 3, 7, 11, …;39;43;35;40;3+9×4.
+Sum of the first 20 natural numbers;210;200;190;420;20×21/2.
+5th term of 2, 6, 18, …;162;54;486;30;2×3⁴.
+Sum to infinity of 1+½+¼+…;2;1.5;4;1;1/(1−½).
+tan 60° equals;√3;1/√3;1;√3/2;Special angle.
+cos 120° equals;−½;½;−√3/2;√3/2;−cos 60°.
+π/3 radians equals;60°;30°;90°;120°;180°/3.`.split('\n').map(l=>l.split(';'));
+
+// question, marks, [marking points, marks]
+const E=[['Solve x²−4x−5=0 by completing the square.',6,[['x²−4x=5',1],['(x−2)²=9',3],['x=5 or x=−1',2]]],
+['Expand (2+x)⁴.',5,[['Correct binomial coefficients 1,4,6,4,1',2],['16+32x+24x²+8x³+x⁴',3]]],
+['Express (3+2i)/(1−i) in the form a+bi.',5,[['Multiply top and bottom by 1+i',2],['Denominator = 2',1],['½ + (5/2)i',2]]],
+['An AP has 3rd term 10 and 7th term 22. Find the sum of the first 10 terms.',8,[['a+2d=10 and a+6d=22',2],['d=3, a=4',3],['S₁₀=175',3]]],
+['Of 100 students, 60 take tea, 50 take coffee and 20 take neither. How many take both?',5,[['n(T∪C)=80',2],['80=60+50−n(both)',1],['30',2]]],
+['θ is acute and sin θ=3/5. Find cos θ and tan θ.',4,[['cos θ=4/5',2],['tan θ=3/4',2]]]];
+const P=[['Q1(a) A={1,3,5,7,9}, B={2,3,5,7,11}. Find and draw Venn diagrams for A∪B, A∩B, A−B, B−A and AΔB.',5,[['A∪B={1,2,3,5,7,9,11}',1],['A∩B={3,5,7}',1],['A−B={1,9}',1],['B−A={2,11}',1],['AΔB={1,2,9,11}',1]]],
+['Q1(b) Of 120 health workers, 65 are Nurses, 50 Doctors, 45 Lab Scientists; 25 are Nurses and Doctors, 20 Nurses and Lab Scientists, 15 Doctors and Lab Scientists, 10 all three. Find: Nurses only, Doctors only, Lab Scientists only, exactly two, and none.',10,[['Nurses only = 30',2],['Doctors only = 20',2],['Lab Scientists only = 20',2],['Exactly two = 30',2],['None = 10',2]]],
+['Q2(a) A rectangle is 3 ft longer than its width. Its area is 40 ft². Find the width.',5,[['w(w+3)=40',2],['(w+8)(w−5)=0',2],['Width = 5 ft',1]]],
+['Q2(b) Solve 2x²+8x+3=0 by completing the square.',10,[['x²+4x=−3/2',3],['(x+2)²=5/2',4],['x=−2±√10/2',3]]],
+['Q3(c) If the coefficient of the 3rd term in the expansion of (1+x)ⁿ is 10, find n. (LabKing version)',7,[['3rd term coefficient is nC2',2],['n(n−1)/2 = 10',2],['(n−5)(n+4)=0, so n=5',3]]],
+['Q4(a) Find the cube roots of 8.',9,[['8=8(cos 0°+i sin 0°)',2],['Roots: 2(cos θ+i sin θ), θ=0°,120°,240°',3],['2',1],['−1+i√3',1.5],['−1−i√3',1.5]]],
+['Q4(b)i Z₁=2(cos30°+i sin30°), Z₂=3(cos45°+i sin45°). Find Z₁×Z₂ in polar form.',3,[['Multiply moduli: 6',1],['Add angles: 75°',1],['6(cos75°+i sin75°)',1]]],
+['Q4(b)ii Divide Z₁=5(cos60°+i sin60°) by Z₂=2(cos45°+i sin45°).',3,[['Divide moduli: 5/2',1],['Subtract angles: 15°',1],['5/2(cos15°+i sin15°)',1]]],
+['Q5(a) Show the formula for the sum of the first n terms of an A.P.',5,[['Write Sn from the first term to the last',1],['Write it again in reverse',1],['Add: 2Sn=n[2a+(n−1)d]',2],['Sn=n/2[2a+(n−1)d]',1]]],
+['Q5(b) A woman earns ₦500,000 a year with yearly increases of ₦25,000. Find her 10th-year salary and total for the first 8 years.',10,[['a=500,000, d=25,000',2],['T₁₀=₦725,000',4],['S₈=₦4,700,000',4]]],
+['Q6(a) State the type of angle: 45°, 90°, 120°, 180°, 220°, 360°. (LabKing version)',7,[['45° acute',1],['90° right',1],['120° obtuse',1],['180° straight',1],['220° reflex',1.5],['360° full turn',1.5]]],
+['Q6(b) Leaving answers in surd form, find: (i) sin60°×cos30° (ii) tan60°×tan30° (iii) cos45°+sin45°. (iv) State the quadrant of 215°. (LabKing version)',8,[['(i) 3/4',2],['(ii) 1',2],['(iii) √2',2],['(iv) third quadrant',2]]]];
+
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+async function save(label,score){const r=[{label,score,at:new Date().toLocaleDateString()},...(user.user_metadata.results||[])].slice(0,15);
+ const x=await sb.auth.updateUser({data:{results:r}});if(x.data.user)user=x.data.user}
+
+function quiz(qs,mock){let i=0,right=0,left=1200,done=false;
+ const end=()=>{if(done)return;done=true;const pct=Math.round(right/qs.length*100);save(mock?'MTH 101 mock':'MTH 101 objectives',pct+'%');
+  show(`<div class="c"><h2>${right} / ${qs.length} (${pct}%)</h2><p>${pct>=70?'Strong work. Keep it up.':'Revise the summary, then try again.'}</p></div><button class="b" onclick="course()">Back to MTH 101</button>`)};
+ const draw=()=>{const [q,a,b,c,d,why]=qs[i];
+  app.innerHTML=`<p class="m">Question ${i+1} of ${qs.length} <span id="t"></span></p><div class="c"><b>${q}</b></div>${shuffle([a,b,c,d]).map(o=>`<button class="c o">${o}</button>`).join('')}<div id="fb"></div><button class="c" id="quit">Leave quiz</button>`;
+  document.getElementById('quit').onclick=course;clock();
+  app.querySelectorAll('.o').forEach(btn=>btn.onclick=()=>{const good=btn.textContent===a;if(good)right++;
+   const next=()=>++i<qs.length?draw():end();if(mock)return next();
+   app.querySelectorAll('.o').forEach(x=>x.disabled=true);
+   document.getElementById('fb').innerHTML=`<p class="${good?'ok':'bad'}"><b>${good?'Correct':'Answer: '+a}</b><br>${why}</p><button class="b">Next</button>`;
+   document.querySelector('#fb button').onclick=next})};
+ const clock=()=>{const t=document.getElementById('t');if(mock&&t)t.textContent=` · ${left/60|0}:${String(left%60).padStart(2,'0')}`};
+ show('');draw();
+ if(mock)tick=setInterval(()=>{left--;clock();if(left<=0){clearInterval(tick);end()}},1000);
+ nav.hidden=true}
+
+function essays(list,title,i=0){nav.hidden=false;const [q,m,pts]=list[i];
+ show(`<p class="m">${title} · ${i+1} of ${list.length} · ${m} marks</p><div class="c"><b>${q}</b></div>
+<textarea rows="7" placeholder="Write your working here, or on paper"></textarea><button class="b" id="g">Show marking guide</button><div id="mg" hidden class="c"><p class="m">Tick each point your working got right.</p>${pts.map(p=>`<label style="display:block;margin:8px 0"><input type="checkbox" value="${p[1]}">${p[0]} <span class="m">(${p[1]})</span></label>`).join('')}<b id="sc">Score: 0 / ${m}</b></div>
+<div class="g"><button class="c" id="prev">${i?'Previous':'Back'}</button><button class="c" id="next">${i<list.length-1?'Next':'Finish'}</button></div>`);
+ const mg=document.getElementById('mg');
+ document.getElementById('g').onclick=()=>mg.hidden=false;
+ mg.onchange=()=>document.getElementById('sc').textContent=`Score: ${[...mg.querySelectorAll(':checked')].reduce((s,x)=>s+ +x.value,0)} / ${m}`;
+ document.getElementById('prev').onclick=()=>i?essays(list,title,i-1):course();
+ document.getElementById('next').onclick=()=>i<list.length-1?essays(list,title,i+1):course()}
+
+function support(){const l=(u,t)=>u?`<a class="c" href="${u}">${t}</a>`:'';
+ show(`<h2>Support</h2><p>Found an error or forgot your password? Message LabKing through the community WhatsApp.</p>${l(WA_GROUP,'WhatsApp group')}${l(WA_CHANNEL,'WhatsApp channel')}`)}
+
+function profile(){const u=user.user_metadata;show(`<div class="c"><h2>${esc(u.name)}</h2><div class="m">${esc(u.dept)}<br>${esc(user.email)}</div></div>
+<div class="c"><b>Recent results</b>${(u.results||[]).map(r=>`<div>${esc(r.label)}: ${esc(r.score)} <span class="m">${esc(r.at)}</span></div>`).join('')||'<div class="m">No results yet.</div>'}</div>
+<input id="np" type="password" placeholder="New password"><button class="b" id="cp">Change password</button><p id="msg"></p>
+<button class="c" onclick="welcome()">LabKing’s welcome message</button><button class="c" id="out">Log out</button><p class="m">by LabKing</p>`);
+ document.getElementById('cp').onclick=async()=>{const r=await sb.auth.updateUser({password:document.getElementById('np').value});document.getElementById('msg').textContent=r.error?r.error.message:'Password changed.'};
+ document.getElementById('out').onclick=async()=>{await sb.auth.signOut();auth(false)}}
+
+(async()=>{try{sb=supabase.createClient('https://oyyieihiufvclpkmyrez.supabase.co','sb_publishable_vuckrIzszHMSXFplSpmvJg_AmDRyPLz');
+ const {data}=await sb.auth.getSession();if(data.session){user=data.session.user;home()}else auth(true)}
+ catch(e){app.textContent='Could not connect. Open this page from its web link in Chrome, check your internet, then reload.'}})();
+</script></body></html>
