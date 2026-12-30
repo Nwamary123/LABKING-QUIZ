@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STA 111 · FUASK</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070d24;color:#eef2ff;font:16px/1.65 system-ui,sans-serif;color-scheme:dark}header{background:#0b1f5c;padding:16px;font-weight:700}main{max-width:640px;margin:auto;padding:16px}
+.c{display:block;width:100%;text-align:left;background:#101c44;border:1px solid #24336a;border-radius:16px;padding:15px;margin:0 0 12px;color:inherit;font:inherit}.ok{border-color:#35d08a;background:#0f3b30}.no{border-color:#ff6b74;background:#3d1724}
+.b{width:100%;background:#2f6fed;color:#fff;border:0;border-radius:14px;padding:14px;font:600 16px system-ui;margin:6px 0}
+input,textarea{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #2b3c75;background:#0c1638;color:#fff;font:inherit}img{max-width:100%;border-radius:12px}
+</style></head><body><header>FUASK · STA 111 Descriptive Statistics</header><main id="app">Loading…</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/*DATA*/
+const O=[],E=[];
+const fact=n=>n<2?1:n*fact(n-1),P_=(n,r)=>fact(n)/fact(n-r),C_=(n,r)=>P_(n,r)/fact(r),r4=x=>+x.toFixed(4);
+const down=(n,r)=>Array.from({length:r},(_,i)=>n-i).join(' × ');
+function mc(q,a,w,s){const u=[...new Set(w.map(r4))].filter(x=>x!==r4(a)).slice(0,3);for(let k=1;u.length<3;k++)if(!u.includes(r4(a+k)))u.push(r4(a+k));const p=O.length%4;u.splice(p,0,r4(a));O.push({q,o:u,a:p,s})}
+const T=(q,v,s)=>({q,v,s});
+const permS=(n,r)=>[`What is asked: the number of ways to arrange ${r} items chosen from ${n}.`,`Which method: ORDER matters here, because changing the order gives a new result. So we use a permutation.`,`Where it comes from: the 1st place has ${n} choices. After filling it, one item is used up, so the 2nd place has ${n-1}, and so on for ${r} places.`,`Formula: nPr = n! ÷ (n − r)!. The bottom cancels the places we are not filling.`,`Working: ${down(n,r)} = ${P_(n,r)}`];
+const combS=(n,r)=>[`What is asked: the number of ways to choose ${r} from ${n}.`,`Which method: ORDER does not matter. A group of the same people is one group, however you list them. So we use a combination.`,`Where it comes from: first count ordered choices: ${down(n,r)} = ${P_(n,r)}.`,`Each group has been counted ${r}! = ${fact(r)} times, once for every order of its members.`,`So divide: nCr = ${P_(n,r)} ÷ ${fact(r)} = ${C_(n,r)}`];
+const meanS=(d)=>{const n=d.length,t=d.reduce((a,b)=>a+b),m=t/n;return{m,s:[`What is asked: the mean, which is the value each item would have if the total were shared equally.`,`Formula: mean = sum of values ÷ number of values.`,`Add them: ${d.join(' + ')} = ${t}`,`Count them: there are ${n} values.`,`Divide: ${t} ÷ ${n} = ${r4(m)}`]}};
+for(let n=4;n<12;n++)mc(`In how many ways can 2 prefects be arranged as head and deputy from ${n} students?`,P_(n,2),[C_(n,2),n*n,2*n],permS(n,2));
+for(let n=5;n<15;n++)mc(`How many committees of 3 can be formed from ${n} students?`,C_(n,3),[P_(n,3),3*n,C_(n,2)],combS(n,3));
+for(let k=0;k<10;k++){const d=[4+k,7+k,9+2*k,12+k,8+k],x=meanS(d);mc(`Find the mean of ${d.join(', ')}.`,x.m,[x.m+2,x.m-1,d[2]],x.s)}
+for(let k=0;k<8;k++){const d=[15+k,3+k,22+k,8+k,11+k],s=[...d].sort((a,b)=>a-b);mc(`Find the median of ${d.join(', ')}.`,s[2],[d[2],s[1],s[3]],['The median is the middle value AFTER arranging the numbers in order.',`Arrange from smallest to largest: ${s.join(', ')}`,`There are 5 values, so the middle position is (5 + 1) ÷ 2 = 3rd.`,`The 3rd value is ${s[2]}. A common mistake is taking the middle of the unarranged list.`])}
+for(let k=1;k<9;k++){const p=k/10;mc(`The probability that it rains is ${p}. What is the probability that it does NOT rain?`,1-p,[p,1+p,p/2],['An event either happens or it does not. These two cover everything.','So their probabilities add to 1: P(A) + P(not A) = 1.',`P(not rain) = 1 − ${p} = ${r4(1-p)}`,'“Not A” is called the complement of A.'])}
+
+[[7,3],[8,4]].forEach(([n,r])=>E.push(T(`In how many ways can ${r} different prizes be given to ${n} students, one prize per student?`,[P_(n,r)],permS(n,r))));
+[[10,4],[12,5]].forEach(([n,r])=>E.push(T(`A team of ${r} is picked from ${n} players. How many teams are possible?`,[C_(n,r)],combS(n,r))));
+[[8,3,6,2],[10,2,7,3]].forEach(([a,x,b,y])=>E.push(T(`Choose ${x} boys from ${a} and ${y} girls from ${b}. How many ways?`,[C_(a,x)*C_(b,y)],['Two separate choices must BOTH happen: boys AND girls.',`Boys: ${a}C${x} = ${down(a,x)} ÷ ${fact(x)} = ${C_(a,x)}`,`Girls: ${b}C${y} = ${down(b,y)} ÷ ${fact(y)} = ${C_(b,y)}`,'For AND we multiply, because every boy group can go with every girl group.',`${C_(a,x)} × ${C_(b,y)} = ${C_(a,x)*C_(b,y)}`])));
+[[2,4,6,8,10],[5,7,9,15,19],[10,12,14,16,18,20]].forEach(d=>{const x=meanS(d),sq=d.map(v=>r4((v-x.m)**2)),t=sq.reduce((a,b)=>a+b),v=t/d.length;E.push(T(`Find the mean and the population variance of ${d.join(', ')}.`,[x.m,v],[...x.s,'Variance measures how far the values spread from the mean.',`Subtract the mean from each value: ${d.map(y=>r4(y-x.m)).join(', ')}`,`Square each, so negatives do not cancel positives: ${sq.join(', ')}`,`Add the squares: ${r4(t)}`,`Divide by ${d.length}: variance = ${r4(v)}`]))});
+
+const P=[
+T('Q2(b) Ten marbles are numbered 0 to 9. How many 3-different-digit arrangements can be formed by picking without replacement?',[720],permS(10,3)),
+T('Q3(a) A die is rolled once. T: the number is 3. G: the number is 4 or more. List T and G, T∩G, T∪G, T′ and (T∪G)′.',null,['The sample space (all possible results) is S = {1,2,3,4,5,6}.','T = {3}. G = {4,5,6}, because “4 or more” includes 4.','T∩G means in T AND in G. No number is in both, so it is empty: { }.','T∪G means in T OR G: {3,4,5,6}.','T′ means everything in S that is not in T: {1,2,4,5,6}.','(T∪G)′ means not in the union: {1,2}.']),
+T('Q3(c) All outcomes equally likely. Find P(T∩G), P(T∪G) and P(T′). Are T and G mutually exclusive?',[0,2/3,5/6],['Formula: P(event) = number of outcomes in the event ÷ total outcomes (6).','T∩G has 0 outcomes: 0 ÷ 6 = 0.','T∪G = {3,4,5,6} has 4 outcomes: 4 ÷ 6 = 2/3.','T′ has 5 outcomes: 5 ÷ 6 = 5/6.','Yes, mutually exclusive: they cannot happen together, since P(T∩G) = 0.']),
+T('A panel with 3 technical staff and 2 administrative staff is chosen from 12 technical and 9 administrative staff. How many ways?',[7920],['Order does not matter in a panel, so we use combinations.','Technical: 12C3 = (12 × 11 × 10) ÷ (3 × 2 × 1) = 220','Administrative: 9C2 = (9 × 8) ÷ (2 × 1) = 36','We need technical AND administrative, so multiply.','220 × 36 = 7920']),
+T('Q4(a) Probabilities (takes / does not take supplements): No diploma 0.04/0.06, High school 0.06/0.44, Undergraduate 0.09/0.2
