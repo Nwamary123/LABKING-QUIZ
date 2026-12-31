@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CHM 101 · FUASK</title></head><body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const obj=[],essays=[];
+`The positive particle in the nucleus is the|proton|electron|neutron|photon|Protons are positive, neutrons have no charge, and electrons are negative and outside the nucleus.
+Atomic number is the number of|protons|neutrons|shells|nucleons|It identifies the element.
+Mass number is|protons plus neutrons|protons plus electrons|neutrons only|electrons only|It counts the particles in the nucleus.
+An atom with 19 protons and 20 neutrons has mass number|39|19|20|1|19 + 20 = 39. It is potassium.
+The element with 19 protons is|potassium|calcium|argon|chlorine|Atomic number 19 is potassium.
+Potassium has how many valence electrons?|1|2|7|8|Its arrangement ends in 4s1.
+Isotopes have the same number of|protons|neutrons|nucleons|mass units|They differ in neutrons.
+Isotopes behave alike chemically because they have the same|electron arrangement|mass|neutron number|density|Chemical reactions depend on electrons.
+Neutrons in phosphorus 31|16|15|31|46|31 − 15 = 16.
+The main role of neutrons is to|help hold the nucleus together|carry negative charge|form bonds|set the atomic number|They add strong nuclear attraction without adding repulsion.
+An atomic orbital is a region where|an electron is likely to be found|protons orbit|neutrons move|bonds always break|It holds at most two electrons.
+Two electrons in one orbital must have opposite spins. This is the|Pauli principle|Aufbau principle|Hund rule|octet rule|No two electrons in an atom have all four quantum numbers the same.
+Filling the lowest energy level first is the|Aufbau principle|Pauli principle|Heisenberg principle|periodic law|Aufbau means building up.
+Equal energy orbitals fill singly first. This is|Hund rule|Aufbau principle|Le Chatelier principle|octet rule|This reduces repulsion between electrons.
+Unpaired electrons in phosphorus|3|1|2|5|The three 3p electrons occupy separate orbitals.
+In potassium, 4s fills before 3d because 4s|has lower energy at that point|holds more electrons|is inside the nucleus|has no electrons|The 4s orbital penetrates closer to the nucleus.
+The actual arrangement of copper after argon is|4s1 3d10|4s2 3d9|4s0 3d11|4s2 3d10|A completely filled d subshell is especially stable.
+Electron configuration of nitrogen|1s2 2s2 2p3|1s2 2s2 2p5|1s2 2s1 2p4|1s2 2p5|Seven electrons.
+The principal quantum number gives the|main energy level|spin|orbital shape|orientation|n = 1, 2, 3 and so on.
+The quantum number for orbital shape is|l|n|m l|m s|l runs from 0 to n − 1.
+For a d subshell, l equals|2|1|3|0|s is 0, p is 1, d is 2, f is 3.
+Maximum electrons in the 4d orbitals|10|6|8|14|Five orbitals, two each.
+The wave nature of electrons is shown by|diffraction|photoelectric effect|having mass|having charge|Electrons form diffraction patterns through crystals.
+You cannot know exact position and momentum together. This is|Heisenberg principle|Pauli principle|Hund rule|periodic law|It is why we speak of probability.
+Effective nuclear charge across a period|increases|decreases|stays zero|disappears|Protons increase while shielding changes little.
+Which has the largest radius?|Na|Mg|Al|Si|Radius falls from sodium to silicon.
+Highest first ionisation energy in period 2|neon|lithium|fluorine|oxygen|It has a full shell and high nuclear pull.
+The periodic law says properties are periodic functions of|atomic number|atomic mass|neutron number|density|This is the modern law.
+A compound must contain|different elements|one element only|ions only|metals only|Atoms combine in a fixed ratio.
+A shared pair of electrons is a|covalent bond|ionic bond|metallic bond|hydrogen bond|Both nuclei attract the pair.
+An electron pair on one atom not used in bonding is a|lone pair|bonding pair|free proton|radical|Lone pairs affect shape.
+Atoms often try to have eight outer electrons. This is the|octet rule|Hund rule|Aufbau principle|gas law|It gives a noble gas arrangement.
+The shape of carbon tetrachloride is|tetrahedral|linear|bent|pyramidal|Four bonding pairs and no lone pair on carbon.
+The shape of ammonia is|trigonal pyramidal|tetrahedral|linear|bent|Three bonds and one lone pair.
+The bond angle in water is about|104.5 degrees|180 degrees|120 degrees|90 degrees|Two lone pairs squeeze the angle.
+The steric number of oxygen in water is|4|2|3|6|Two bonds plus two lone pairs.
+Carbon dioxide is|linear and nonpolar|bent and polar|pyramidal|tetrahedral|The two bond dipoles cancel.
+The weakest of these forces is usually|London dispersion|dipole dipole|hydrogen bonding|covalent bonding|It comes from temporary uneven charge.
+The strongest force between carbon dioxide molecules is|London dispersion|hydrogen bonding|ionic bonding|dipole dipole|The molecule is nonpolar.
+Stronger forces between molecules give a|higher boiling point|lower boiling point|smaller mass|faster evaporation|More energy is needed to separate them.
+Mole ratio of O2 to CO2 in burning propane|5 to 3|3 to 5|1 to 3|5 to 4|From C3H8 + 5O2 gives 3CO2 + 4H2O.
+Moles of water from 2.5 moles of propane|10|7.5|12.5|4|Each mole gives 4: 2.5 × 4 = 10.
+The reactant that runs out first is the|limiting reactant|excess reactant|catalyst|product|It controls the yield.
+Percent yield is|actual over theoretical times 100|theoretical over actual times 100|actual minus theoretical|actual times theoretical|It compares what you got with what was possible.
+At dynamic equilibrium|forward and backward rates are equal|reactions stop|amounts must be equal|only products remain|The process continues both ways.
+A very large Kc means equilibrium favours|products|reactants|neither side|the catalyst|Products are on top in Kc.
+In making ammonia, higher temperature|reduces the ammonia|increases the ammonia|has no effect|stops all reaction|The forward reaction gives out heat.
+Removing ammonia makes the equilibrium shift|to form more ammonia|to the left|nowhere|to stop|The system replaces what was removed.
+Increasing pressure in making ammonia favours|the product side|the reactant side|neither side|decomposition only|There are fewer gas molecules on the right.
+A catalyst|speeds both directions equally|changes Kc|shifts to products|removes reactants|Equilibrium is reached sooner.`.split('\n').forEach(l=>{const a=l.split('|'),p=obj.length%4,o=a.slice(2,5);o.splice(p,0,a[1]);obj.push([a[0],...o,p,a[5]])});
+const T=(q,k,s)=>essays.push({q,v:null,k:k.split(','),s}),N=(q,v,s)=>essays.push({q,v,s,tol:.005});
+T('Define atomic number, mass number and atomic orbital.','proton,neutron,region,electron,probab','Atomic number: number of protons in the nucleus. Mass number: protons plus neutrons. Atomic orbital: a region around the nucleus with a high probability of finding an electron.');
+T('For potassium (19 protons, 20 neutrons): give the mass number, name, full configuration and valence electrons.','39,potassium,4s,1s,valence','Mass number = 19 + 20 = 39. Potassium. 1s2 2s2 2p6 3s2 3p6 4s1. It has one valence electron, the one in 4s.');
+T('State the Pauli exclusion principle and its significance.','quantum,spin,two,orbital,opposite','No two electrons in an atom can have the same four quantum numbers. So one orbital holds at most two electrons with opposite spins. This limits each shell and explains the periodic table.');
+T('Explain wave particle duality with one experiment for each nature.','wave,particle,diffraction,photoelectric,mass','Electrons act as both. Wave: diffraction by a crystal. Particle: in the photoelectric effect or cathode ray experiments they carry mass and energy as separate particles.');
+T('State the Aufbau principle and Hund rule.','lowest,energy,singl,spin,pair','Aufbau: electrons enter the lowest energy orbital first. Hund: in orbitals of equal energy, each takes one electron with the same spin before pairing.');
+T('For phosphorus: configuration, orbital diagram and unpaired electrons.','1s,3s,3p,three,unpaired','1s2 2s2 2p6 3s2 3p3. Draw 3s with a pair, and three 3p boxes each with one upward arrow. There are three unpaired electrons.');
+T('Why does 4s fill before 3d in potassium and calcium?','lower,energy,penetrat,nucleus,shield','At that point 4s has lower energy. An s electron penetrates closer to the nucleus and is less shielded than a 3d electron.');
+T('Explain effective nuclear charge and its effect on radius and ionisation energy across a period.','shield,proton,increase,radius,ionis','It is the net pull on an outer electron after shielding. Across a period protons increase but shielding barely changes. The pull rises, so radius falls and ionisation energy rises.');
+T('Arrange Na, Mg, Al, Si by increasing radius and name the period 2 element with highest first ionisation energy.','si,al,mg,na,neon','Si < Al < Mg < Na, because nuclear pull is strongest in silicon. Neon has the highest: a full stable shell and strong pull.');
+T('Distinguish molecule and compound and describe the bond in hydrogen.','atom,element,different,share,pair','A molecule is two or more bonded atoms. A compound has different elements in a fixed ratio; water is both. Two hydrogen atoms share a pair of electrons, one from each.');
+T('Differentiate bonding and lone pairs, and state the octet rule.','share,lone,eight,stable,noble','A bonding pair is shared between atoms; a lone pair belongs to one atom. Atoms tend to gain, lose or share to have eight outer electrons, like a stable noble gas.');
+T('Describe the Lewis structures of NH3, CCl4 and CH4.','nitrogen,lone,carbon,single,four','NH3: nitrogen with three single bonds to hydrogen and one lone pair. CCl4: carbon with four single bonds; each chlorine has three lone pairs. CH4: carbon with four single bonds and no lone pairs.');
+T('For water give steric number, geometries, bond angle and why it is bent.','four,tetrahedral,bent,104,lone','Steric number four. Electron pair geometry tetrahedral, molecular shape bent, angle 104.5 degrees. Two lone pairs repel strongly and push the bonds together.');
+T('Explain using NH3 and CH4 how lone pairs affect shape.','lone,repel,pyramid,tetrahedral,angle','Both have four pairs. Methane has no lone pair: tetrahedral, 109.5 degrees. Ammonia has one, which repels more: pyramidal, about 107 degrees.');
+T('List the four quantum numbers with their meaning and values.','principal,azimuthal,magnetic,spin,shape','Principal n: energy level, 1, 2, 3. Azimuthal l: shape, 0 to n−1. Magnetic ml: orientation, −l to +l. Spin ms: +1/2 or −1/2. For 4d: n = 4, l = 2, ml = −2 to 2, ten electrons.');
+T('List the intermolecular forces and the strongest in water, carbon dioxide and ammonia.','london,dipole,hydrogen,boiling,oxygen','Weakest to strongest: London, dipole dipole, hydrogen bonding. Water: hydrogen bonding, since hydrogen is on very electronegative oxygen. Carbon dioxide: London. Ammonia: hydrogen bonding. Stronger forces raise boiling point.');
+T('State Le Chatelier principle and the effects on ammonia production.','shift,temperature,pressure,catalyst,remov','A disturbed equilibrium shifts to reduce the change. Higher temperature lowers ammonia; higher pressure raises it; a catalyst gives no shift; removing ammonia makes more form. Kc = [NH3]^2 divided by [N2][H2]^3.');
+N('Burning 44.1 g of propane (molar mass 44.1) needs what mass of oxygen in grams?',160,'Moles of propane = 44.1 ÷ 44.1 = 1.<br>The equation needs 5 moles of oxygen for 1 of propane.<br>Mass = 5 × 32 = 160 g.');
+N('2.0 moles of N2 react with 5.0 moles of H2. How many moles of NH3 can form? (2 decimal places)',3.33,'2 moles of nitrogen would need 6 moles of hydrogen, but only 5 are present, so hydrogen is limiting.<br>3 moles of hydrogen give 2 of ammonia.<br>5 × 2 ÷ 3 = 3.33 moles.');
+N('Theoretical yield is 25.0 g and actual yield 20.0 g. Find the percent yield.',80,'Percent yield = actual ÷ theoretical × 100 = 20 ÷ 25 × 100 = 80 percent. Losses happen through side reactions, incomplete reaction and transfer of materials.');
+N('Boron: 19.9% has mass 10.013 and 80.1% has mass 11.009. Find the relative atomic mass.',10.81,'Multiply each mass by its fraction.<br>10.013 × 0.199 = 1.993.<br>11.009 × 0.801 = 8.818.<br>Total = 10.81.');
+N('Chlorine: 75.78% has mass 34.97 and 24.22% has mass 36.97. Find the average atomic mass.',35.45,'34.97 × 0.7578 = 26.50.<br>36.97 × 0.2422 = 8.95.<br>Total = 35.45.<br>Note: this is slightly below 35.5, not above it as the exercise wording says.');
+window.COURSE={code:'CHM 101',title:'⚗️ CHM 101 · General Chemistry I',obj,essays,summary:[
+['Atom','Protons and neutrons are in the nucleus, electrons outside. Isotopes differ only in neutrons.'],['Electrons','Aufbau: lowest first. Pauli: two per orbital, opposite spins. Hund: single before pairs.'],['Quantum numbers','Level, shape, orientation and spin.'],['Periodic trends','Across: smaller atoms, higher ionisation energy. Down: bigger atoms, lower ionisation energy.'],['Bonding and shape','Shared pairs make covalent bonds. Electron pairs repel: linear, tetrahedral, pyramidal, bent.'],['Forces','London, then dipole, then hydrogen bonding.'],['Calculations','Moles = mass ÷ molar mass. Use the balanced equation. Find the limiting reactant. Percent yield = actual ÷ theoretical × 100.'],['Equilibrium','Equal rates both ways. The system opposes any change. A catalyst does not shift it.']]};
+</script>
+<script src="engine.js"></script></body></html>
