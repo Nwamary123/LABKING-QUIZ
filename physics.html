@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PHY 101 · FUASK</title></head><body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const obj=[],essays=[];
+`Who stated the three laws of planetary motion?|Johannes Kepler|Isaac Newton|Galileo|Archimedes|Kepler described how planets move round the Sun.
+How many laws of planetary motion did Kepler state?|Three|Two|Four|One|Orbit shape, equal areas, and period with distance.
+Planets move in ellipses with the Sun at one focus. This is Kepler's|first law|second law|third law|fourth law|The first law gives the shape of the orbit.
+A line from the Sun to a planet sweeps equal areas in equal times. This is Kepler's|second law|first law|third law|Newton's law|So a planet moves faster when nearer the Sun.
+The square of a planet's period is proportional to the cube of its|orbital distance|mass|speed of spin|volume|Kepler's third law.
+The dimension of pressure is|M L^-1 T^-2|M L T^-2|M L^2 T^-2|M L^-3|Pressure is force divided by area.
+The dimension of force is|M L T^-2|M L^2 T^-2|M L T^-1|L T^-2|Force is mass times acceleration.
+The dimension of energy is|M L^2 T^-2|M L T^-2|M L^-1 T^-2|M L T^-1|Energy is force times distance.
+The dimension of velocity is|L T^-1|L T^-2|M L T^-1|L^2|Velocity is distance divided by time.
+The dimension of G is|M^-1 L^3 T^-2|M L^3 T^-2|M^-2 L^3 T^-2|M^-1 L^2 T^-2|From G = force × distance squared ÷ (mass × mass).
+Which is a fundamental quantity?|Mass|Force|Speed|Energy|The others are built from fundamental quantities.
+The SI unit of work and heat is the|joule|watt|newton|pascal|Work and heat are forms of energy.
+The SI unit of power is the|watt|joule|newton|hertz|One watt is one joule each second.
+The SI unit of force is the|newton|joule|pascal|watt|One newton gives 1 kg an acceleration of 1 m/s².
+The powers to which fundamental quantities are raised are called|dimensions|units|constants|vectors|They show how a quantity is built.
+Which is a vector?|Velocity|Speed|Mass|Time|A vector has size and direction.
+Which is a scalar?|Energy|Force|Momentum|Acceleration|A scalar has size only.
+The rate of change of velocity is|acceleration|speed|momentum|work|It can be a change in size or direction.
+The rate of change of displacement is|velocity|acceleration|force|power|Displacement includes direction.
+The value of g near Earth is about|9.8 m/s²|8.9 m/s²|6.67 m/s²|11.2 m/s²|It varies slightly from place to place.
+Which value is the gravitational constant in SI units?|6.67 × 10^-11|9.8|11.2|6.67 × 10^-8|6.67 × 10^-8 is the value in cgs units.
+The escape velocity from Earth is about|11.2 km/s|9.8 km/s|1.12 km/s|112 km/s|This speed breaks free of Earth's pull without more push.
+The least speed needed to break free from a planet's gravity is|escape velocity|orbital velocity|terminal velocity|angular velocity|It depends on the planet's mass and radius.
+Gravitational force varies with distance as|one over distance squared|distance|one over distance|distance squared|Doubling the distance gives a quarter of the force.
+Mass times velocity is|momentum|force|work|power|Momentum is a vector.
+The total momentum is conserved when there is no|external force|internal force|collision|mass|This is the conservation law.
+A body stays at rest unless a force acts. This is Newton's|first law|second law|third law|law of gravitation|It is also called the law of inertia.
+Force equals rate of change of momentum. This is Newton's|second law|first law|third law|Kepler's law|For constant mass it gives force = mass × acceleration.
+Action and reaction are equal and opposite. This is Newton's|third law|first law|second law|Hooke's law|The two forces act on different bodies.
+Who formulated the three laws of motion?|Newton|Kepler|Pascal|Young|They are the basis of mechanics.
+Kinetic energy is|half mass times velocity squared|mass times velocity|mass times g times height|force times time|It is the energy of motion.
+Energy due to position or strain is|potential energy|kinetic energy|heat|sound|Examples are a raised stone and a stretched spring.
+Work done is|force times distance moved along it|force divided by distance|mass times time|momentum times time|The distance must be in the direction of the force.
+Power is|work divided by time|work times time|force times mass|energy times distance|It is the rate of doing work.
+Torque causes|rotation|heating|a change of mass|only straight motion|It is the turning effect of a force.
+A couple consists of two forces that are|equal, opposite and not in one line|equal and in the same direction|unequal and crossed|equal and in one line|It turns a body without moving it along.
+Angular momentum is|moment of inertia times angular velocity|mass times velocity|force times radius|half mass times speed|L = I × angular velocity.
+The rotational form of mass is|moment of inertia|torque|angular velocity|momentum|It measures resistance to change in rotation.
+Rotational kinetic energy is|half I times angular velocity squared|I times angular velocity|torque times time|half mass times radius|It is like half mass times velocity squared.
+A diver who curls up spins|faster|slower|at the same rate|not at all|Curling reduces moment of inertia, so spin rate rises.
+In polar coordinates a point is written as|(r, θ)|(x, y)|(x, y, z)|(m, v)|r is distance from the origin and θ the angle.
+The x value in (x, y) is called the|abscissa|ordinate|radius|slope|The y value is the ordinate.
+The polar distance of the point (3, 4) is|5|7|1|25|Square, add and take the square root.
+Young's modulus is|tensile stress over tensile strain|strain over stress|force times length|pressure over volume|It measures stiffness in stretching.
+The bulk modulus concerns a change in|volume|length only|shape only|colour|It is pressure change over volume strain.
+The rigidity modulus concerns a change in|shape|volume only|mass|temperature|It is also called shear modulus.
+Attraction between like molecules is|cohesion|adhesion|friction|upthrust|Adhesion is between unlike molecules.
+A body moves 9.5 m in 11 s. Its velocity is about|0.86 m/s|0.84 m/s|1.16 m/s|104 m/s|9.5 ÷ 11 = 0.86.
+A car speeds up from 7 to 9 m/s in 0.8 s. Its acceleration is|2.5 m/s²|20 m/s²|1.6 m/s²|11 m/s²|(9 − 7) ÷ 0.8 = 2.5.
+Uniform velocity means|equal displacements in equal times|equal accelerations|no displacement|changing direction|Both speed and direction stay the same.`.split('\n').forEach(l=>{const a=l.split('|'),p=obj.length%4,o=a.slice(2,5);o.splice(p,0,a[1]);obj.push([a[0],...o,p,a[5]])});
+const T=(q,k,s)=>essays.push({q,v:null,k:k.split(','),s}),N=(q,v,s,d)=>essays.push({q,v,s,tol:.01,d});
+T('(Past) List five fundamental and five derived quantities with their dimensions.','length,mass,time,force,velocity','Fundamental: length L, mass M, time T, electric current I, temperature Θ.<br>Derived: area L^2, velocity L T^-1, acceleration L T^-2, force M L T^-2, energy M L^2 T^-2. Show them in a table.');
+T('(Past) State conservation of momentum and prove it for two colliding bodies.','external,constant,third,equal,opposite','Law: with no external force, total momentum is constant.<br>The force on the second body is m2(v2 − u2) ÷ t. On the first it is m1(v1 − u1) ÷ t. By the third law they are equal and opposite. Cancel t and rearrange: m1u1 + m2u2 = m1v1 + m2v2.');
+T('(Past) Show that rotational kinetic energy is half I times angular velocity squared.','particle,radius,inertia,angular,sum','Each particle has speed = angular velocity × radius. Its energy is half m v squared. Add all particles; the angular velocity is common. The sum of m × radius squared is the moment of inertia I. So energy = half I × angular velocity squared.');
+T('(Past) State the law of gravitation and show how F = GMm/r² comes about.','product,mass,inverse,square,constant','Force is proportional to the product of the masses and inversely proportional to the square of the distance. So F is proportional to Mm ÷ r². Put in the constant G: F = GMm ÷ r².');
+T('(Past) Define speed, velocity, uniform velocity, acceleration and uniform acceleration.','distance,displacement,rate,equal,time','Speed: rate of change of distance. Velocity: rate of change of displacement. Uniform velocity: equal displacements in equal times. Acceleration: rate of change of velocity. Uniform acceleration: equal velocity changes in equal times.');
+T('(Past) State Newton’s three laws of motion.','rest,force,momentum,action,reaction','First: a body stays at rest or in uniform straight motion unless a force acts. Second: rate of change of momentum is proportional to force and in its direction. Third: every action has an equal and opposite reaction.');
+T('(Past) Derive the three equations of motion.','v = u,average,ut,2as,acceleration','a = (v − u) ÷ t gives v = u + at.<br>s = average velocity × t = (u + v)t ÷ 2. Put in v to get s = ut + half a t².<br>Put t = (v − u) ÷ a into s to get v² = u² + 2as.');
+T('(Past) Define work, kinetic energy, potential energy and power with formulas.','force,distance,motion,position,rate','Work = force × distance. Kinetic energy = half m v², energy of motion. Potential energy = mgh, energy of position. Power = work ÷ time, rate of doing work.');
+T('(Past) Define the three moduli of elasticity, cohesive force and adhesive force.','stress,strain,volume,shear,molecules','Young: tensile stress ÷ tensile strain. Bulk: pressure change ÷ volume strain. Rigidity: shear stress ÷ shear strain. Cohesion: between like molecules. Adhesion: between unlike molecules.');
+T('State Kepler’s three laws.','ellipse,focus,area,square,cube','1. Orbits are ellipses with the Sun at a focus. 2. Equal areas are swept in equal times. 3. Period squared is proportional to distance cubed.');
+T('State and explain conservation of angular momentum with an example.','torque,constant,inertia,velocity,faster','With no external torque, I × angular velocity stays constant. A skater who pulls in the arms lowers I, so spins faster.');
+N('(Past) A stone is dropped from a 50 m tower as another is thrown up from the foot at 25 m/s. After how many seconds do they cross?',2,'Dropped stone falls half g t². Thrown stone rises 25t − half g t². Together they cover 50 m, so 25t = 50 and t = 2 s. They cross 19.6 m from the top (g = 9.8).');
+N('(Past) A 4 kg body at rest is pushed by 2 N on a smooth table for 6 s. Find the work done in joules.',18,'Acceleration = 2 ÷ 4 = 0.5 m/s². Distance = half × 0.5 × 36 = 9 m. Work = 2 × 9 = 18 J. Final speed is 3 m/s, and half × 4 × 9 = 18 J, which agrees.');
+N('A couple of two 2 N forces acts on a wheel of radius 0.5 m. Find the torque in N m.',2,'The forces are one diameter apart. Torque = 2 × (2 × 0.5) = 2 N m.');
+N('A solid cylinder of mass 50 kg and radius 0.1 m is pulled by a rope with 20 N. Find the angular acceleration.',8,'Torque = 20 × 0.1 = 2 N m. I = half × 50 × 0.01 = 0.25. Angular acceleration = 2 ÷ 0.25 = 8 rad/s².');
+N('A car starts at 5 m/s and accelerates at 2 m/s² for 4 s. Find the final velocity in m/s.',13,'v = u + at = 5 + 2 × 4 = 13 m/s.');
+N('A body starts from rest with acceleration 3 m/s². How far does it travel in 4 s, in metres?',24,'s = ut + half a t² = 0 + half × 3 × 16 = 24 m.');
+N('A 2 kg body moving at 6 m/s hits and sticks to a 4 kg body at rest. Find their common speed.',2,'Momentum before = 2 × 6 = 12. After = 6 × v. So v = 12 ÷ 6 = 2 m/s.');
+N('A body has moment of inertia 2 kg m² and angular velocity 5 rad/s. Find its rotational energy in joules.',25,'Energy = half × I × angular velocity² = half × 2 × 25 = 25 J.');
+N('The Earth shrinks to half its radius with the same mass. How many hours would a day last?',6,'I depends on radius squared, so it becomes a quarter. To keep momentum, spin becomes four times faster. 24 ÷ 4 = 6 hours.');
+window.COURSE={code:'PHY 101',title:'🔭 PHY 101 · General Physics I',obj,essays,summary:[
+['Quantities','Fundamental quantities build derived ones. Dimensions help check formulas.'],['Coordinates','Cartesian (x, y) and polar (r, θ), with x = r cos θ and y = r sin θ.'],['Motion','v = u + at, s = ut + half a t², v² = u² + 2as.'],['Newton and momentum','Three laws. Momentum is mass × velocity and is conserved without external force.'],['Work and energy','Work = force × distance. Kinetic is half m v². Potential is mgh. Power is work ÷ time.'],['Rotation','Torque turns bodies. Angular momentum = I × angular velocity. Energy = half I × angular velocity².'],['Gravitation','F = GMm ÷ r². Kepler gave three laws. Escape velocity is 11.2 km/s.'],['Elasticity','Young, bulk and rigidity moduli are each stress over strain.']]};
+</script>
+<script src="engine.js"></script></body></html>
