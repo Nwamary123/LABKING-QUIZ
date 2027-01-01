@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FUASK Health Study Community</title>
+<style>
+body{margin:0;background:#070d24;color:#fff;font:17px/1.6 system-ui,sans-serif}header{background:linear-gradient(135deg,#1d5fe0,#7c3aed);padding:28px 18px;font-size:22px;font-weight:700}main{max-width:640px;margin:auto;padding:16px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}a{display:block;padding:18px 14px;margin-bottom:10px;border-radius:18px;color:#fff;text-decoration:none;font-weight:700}
+input,button{box-sizing:border-box;width:100%;padding:14px;margin:6px 0;border-radius:12px;border:1px solid #2b3c75;background:#101c44;color:#fff;font:inherit}.w{background:#101c44;border-radius:18px;padding:18px}
+</style></head><body><header>FUASK Health Study Community<br><small>100 Level · by LabKing</small></header><main id="app">Loading…</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const app=document.getElementById('app'),$=i=>document.getElementById(i),esc=s=>String(s||'').replace(/[<>&"]/g,'');
+let sb,U;
+const links='<a href="https://chat.whatsapp.com/IaNaSPFIi8CDATvmrIk2yT" style="background:#15803d">💬 Join our WhatsApp group</a><a href="https://whatsapp.com/channel/0029VbDbh35AYlUFM99C9p01" style="background:#0f766e">📢 Follow our WhatsApp channel</a>';
+const courses=[['📐 MTH 101','maths.html','#1d5fe0'],['🧬 BIO 101','biology.html','#0f8a5f'],['⚗️ CHM 101','chemistry.html','#b45f06'],['🔭 PHY 101','physics.html','#0e7490'],['🧪 PHY 107','phy107.html','#be185d'],['📊 STA 111','sta111.html','#7c3aed'],['🥼 CHM 107','chm107.html','#a21caf'],['💻 COS 101','cos101.html','#334155'],['📚 GST 111','gst111.html','#9f1239']];
+function welcome(){try{localStorage.setItem('seen','1')}catch(e){}app.innerHTML=`<div class="w"><h2>A word from LabKing 👑</h2><p>Welcome, ${esc(U.user_metadata.name).split(' ')[0]}! You did not come this far to guess in the exam hall.</p><p><b>What to expect:</b> summaries, past and practice questions, essays with full working, and your scores saved.</p><p><b>Take it seriously:</b> 100 level is the foundation of your CGPA. Try each question before you check the answer. A little every day beats one long night.</p><p><b>First Class is the goal. Stay consistent, stay focused.</b> — LabKing</p></div>${links}<button id="go">Start studying →</button>`;$('go').onclick=home}
+function home(){const d=U.user_metadata;app.innerHTML=`<h2>Hi, ${esc(d.name).split(' ')[0]}! 👋</h2><div class="g" id="cs"></div><h3>Recent scores</h3>${(d.results||[]).slice(0,10).map(r=>`<p>${esc(r.label)}: <b>${esc(r.score)}</b></p>`).join('')||'<p>No scores yet.</p>'}<h3>Support and community</h3>${links}<button id="w">LabKing’s welcome message</button><button id="out">Log out</button>`;
+const box=$('cs');courses.forEach(c=>{const a=document.createElement('a');a.href=c[1];a.textContent=c[0];a.style.background=c[2];a.hidden=true;box.appendChild(a);fetch(c[1],{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok)a.hidden=false}).catch(()=>{a.hidden=false})});
+$('w').onclick=welcome;$('out').onclick=async()=>{await sb.auth.signOut();auth(false)}}
+function start(){let s;try{s=localStorage.getItem('seen')}catch(e){}s?home():welcome()}
+function auth(up){app.innerHTML=`<h2>${up?'Create your account':'Log in'}</h2>${up?'<input id="n" placeholder="Full name"><input id="d" placeholder="Department">':''}<input id="e" type="email" placeholder="Email"><input id="p" type="password" placeholder="Password (6 or more characters)"><button id="go">${up?'Sign up':'Log in'}</button><p id="m"></p><button id="sw">${up?'I already have an account':'I am new here'}</button>`;
+$('sw').onclick=()=>auth(!up);$('go').onclick=async()=>{const v=i=>$(i)?$(i).value.trim():'';if(!v('e')||!v('p')||(up&&(!v('n')||!v('d'))))return $('m').textContent='Please fill in every box.';
+const r=up?await sb.auth.signUp({email:v('e'),password:v('p'),options:{data:{name:v('n'),dept:v('d')}}}):await sb.auth.signInWithPassword({email:v('e'),password:v('p')});
+if(r.error||!r.data.session)return $('m').textContent=r.error?r.error.message:'Please log in.';U=r.data.user;up?welcome():start()}}
+(async()=>{try{sb=supabase.createClient('https://oyyieihiufvclpkmyrez.supabase.co','sb_publishable_vuckrIzszHMSXFplSpmvJg_AmDRyPLz');const{data}=await sb.auth.getSession();if(!data.session)return auth(true);const r=await sb.auth.getUser();U=r.data.user||data.session.user;start()}catch(e){app.textContent='Could not connect. Check your internet and reload.'}})();
+</script></body></html>
