@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GST 111 · FUASK</title></head><body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const obj=[],essays=[];
+const add=(q,r,w,why)=>{const p=obj.length%4,o=[...w];o.splice(p,0,r);obj.push([q,...o,p,why])};
+const group=(ask,opts,rows)=>rows.trim().split('\n').forEach(l=>{const a=l.split('|');add(ask+' '+a[0],a[1],opts.filter(x=>x!==a[1]).slice(0,3),a[2])});
+group('Sentence structure:',['Simple','Compound','Complex','Compound-complex'],`(Past) We are students of Federal University of Applied Sciences, Kachia.|Simple|One independent clause.
+(Past) Prof Alexander Kure is reading his book while Prof. Auta is talking to students.|Complex|“While” introduces a dependent clause.
+(Past) Prof. Alexander Kure is reading his book and Prof. Auta is addressing the students.|Compound|Two independent clauses joined by “and”.
+(Past) I read the book he recommended.|Complex|“He recommended” is a dependent clause describing the book.
+The bell rang and the students left.|Compound|Two complete ideas joined by “and”.
+Because it rained, the match was cancelled.|Complex|“Because it rained” cannot stand alone.
+The librarian opened the door.|Simple|One subject and one main verb.
+I studied, but my friend slept because he was tired.|Compound-complex|Two independent clauses and one dependent clause.
+Amina and Musa wrote the test.|Simple|A compound subject, but one clause.
+She passed because she prepared well.|Complex|One main and one dependent clause.`);
+group('Function of the sentence:',['Declarative','Interrogative','Imperative','Exclamatory'],`(Past) Reading is an act of obtaining meaning from printed or written words.|Declarative|It states a fact.
+(Past) Stop that!|Imperative|It gives a command.
+(Past) What good news!|Exclamatory|It shows strong feeling.
+(Past) When are you traveling to Abuja?|Interrogative|It asks a question.
+(Past) What a fantastic idea!|Exclamatory|It expresses excitement.
+Please submit your assignment.|Imperative|It is a request.
+Have you registered your courses?|Interrogative|It asks for information.
+Kachia is in Kaduna State.|Declarative|It gives information.
+How beautiful the campus looks!|Exclamatory|It expresses admiration.
+Close the window.|Imperative|It gives an instruction.`);
+group('Name the verb tense:',['Simple present','Present continuous','Present perfect','Present perfect continuous','Past perfect','Future continuous','Simple past','Simple future'],`(Past) Prof. W.B. Quirix IS SUPERVISING the examination.|Present continuous|is + verb-ing.
+(Past) The students WILL BE WRITING their last paper by this time next week.|Future continuous|will be + verb-ing.
+(Past) We HAVE BEEN WAITING for the driver since 8 o’clock.|Present perfect continuous|have been + verb-ing.
+(Past) Mr. Kukui HAD WRITTEN a letter before the last meeting.|Past perfect|had + past participle.
+(Past) Dr. S.A. Dantawaye TRAVELS to Kaduna every Friday.|Simple present|A regular habit.
+(Past) The Dean HAS FORWARDED a memo.|Present perfect|has + past participle.
+I VISITED the library yesterday.|Simple past|A finished past action.
+She WILL CALL you tomorrow.|Simple future|will + base verb.
+They ARE DISCUSSING the topic now.|Present continuous|Happening now.
+He HAD LEFT before we arrived.|Past perfect|The earlier of two past actions.`);
+group('Part of speech of the word in capitals:',['Noun','Pronoun','Verb','Adjective','Adverb','Conjunction','Preposition','Interjection'],`The DILIGENT student passed.|Adjective|It describes the noun.
+She reads CAREFULLY.|Adverb|It tells how she reads.
+I was tired BUT I studied.|Conjunction|It joins clauses.
+The LIBRARY is open.|Noun|It names a place.
+THEY submitted early.|Pronoun|It stands for people.
+The bag is UNDER the table.|Preposition|It shows position.
+WOW, you did it!|Interjection|It shows sudden feeling.
+We REVISE every night.|Verb|It shows action.`);
+group('Passage on reading habits:',['Reading is the foundation of academic learning','Students enjoy phones more than textbooks and library materials','Many libraries are missing or have outdated books','Teachers are overwhelmed with administrative duties','Parents should help create a reading culture'],`Why is the decline in reading worrying?|Reading is the foundation of academic learning|The first paragraph says so.
+What do students prefer to do?|Students enjoy phones more than textbooks and library materials|Students spend hours on phones.
+What is wrong with school libraries?|Many libraries are missing or have outdated books|Stated in paragraph two.
+Why can teachers not guide weak readers closely?|Teachers are overwhelmed with administrative duties|Paragraph two.
+What role should parents play?|Parents should help create a reading culture|Paragraph three.`);
+group('Choose the correct sentence:',['Each of the students has a book.','Each of the students have a book.','Each of the student has a book.','Each students has a book.'],`Agreement with “each”.|Each of the students has a book.|“Each” takes a singular verb.`);
+[['Neither of the answers ___ correct.','is',['are','were','be']],['The news ___ good.','is',['are','were','have']],['She is good ___ English.','at',['in','on','for']],['He has lived here ___ 2020.','since',['for','from','at']],['I look forward to ___ you.','seeing',['see','saw','seen']],['If I ___ you, I would study.','were',['am','is','be']]].forEach(([q,r,w])=>add('Fill the gap: '+q,r,w,'The correct form is “'+r+'”. Read the full sentence aloud with it.'));
+const T=(q,k,s,d)=>essays.push({q,v:null,k:k.split(','),s,d});
+T('(Past A1) In not more than 300 words, narrate your first experience as a student of FUASK.','first,university,friend,lecture,learn','Plan: introduction (the day you arrived), body (registration, first lecture, people, a challenge), conclusion (what you learned). Use past tense and first person. Sample opening: “I will never forget the morning I first walked through the gate of the Federal University of Applied Sciences, Kachia.” Build each paragraph round one event.');
+T('(Past A2) In not more than 300 words, explain how students can support the university authority to enhance campus security.','report,identif,vigil,security,rule','Introduction: security is everyone’s duty. Points: report suspicious persons; carry your ID card; obey rules on movement and visitors; avoid cultism and violence; cooperate with security staff; look out for one another. One paragraph per point with an example, then a short conclusion.');
+const pass='<p>For many years, teachers in Nigerian schools have complained about the steady decline in students’ reading habits. Many students prefer spending hours on phones to using textbooks or libraries, although reading is the foundation of all learning. Many schools lack working libraries or have outdated books, teachers are overloaded with administrative duties, and many parents do not model reading. Experts advise up to date materials, teacher training and a reading culture at home.</p><p><i>(Shortened version of the exam passage.)</i></p>';
+T('(Past B1) Mention two reasons why the decline in reading habit is worrying.','foundation,subject,struggle','1. Reading is the foundation of all academic learning. 2. A poor reader struggles in almost every subject.',pass);
+T('(Past B2) According to the passage, why do students prefer phones to books?','phone,outdated,interest','The passage says they prefer phones to textbooks and library materials; it does not directly give one reason. It adds that many libraries have outdated books which fail to capture their interest.',pass);
+T('(Past B3) State one problem with school libraries.','outdated,lack,interest','Many schools lack functional libraries, or the books are outdated.',pass);
+T('(Past B4) Why are teachers sometimes unable to give enough attention to struggling readers?','administrative,duties','They are overwhelmed with administrative duties.',pass);
+T('(Past B5) Identify one role parents should play.','read,culture,home','Help create a reading culture at home, for example by reading where children can see them.',pass);
+[['Adjective','beautiful','The BEAUTIFUL library attracts students.'],['Adverb','quickly','The student answered QUICKLY.'],['Conjunction','because','I stayed BECAUSE it rained.'],['Noun','teacher','The TEACHER is kind.'],['Pronoun','she','SHE wrote the test.']].forEach(([p,w,s])=>T('(Past) Construct a correct sentence using a(n) '+p+' and show the word. Try using “'+w+'”.',w,s+' The word in capitals is the '+p.toLowerCase()+'.'));
+T('Explain the four sentence types by structure with examples.','simple,compound,complex,independent,dependent','Simple: one independent clause. Compound: two or more independent clauses. Complex: one independent and at least one dependent. Compound-complex: two or more independent and at least one dependent.');
+T('Explain the four sentence types by function.','declarative,interrogative,imperative,exclamatory','Declarative states, interrogative asks, imperative commands or requests, exclamatory expresses strong feeling. Give one example of each.');
+T('Define reading and give three ways to improve reading habits.','meaning,schedule,library,practice','Reading is getting meaning from written or printed words. Set a daily time, use the library, choose interesting materials and practise summarising.');
+T('State the features of a good essay.','introduction,body,conclusion,paragraph,unity','A clear title, introduction, body in paragraphs each with one idea, conclusion, unity, coherence and correct grammar.');
+T('Distinguish between a phrase and a clause.','verb,subject,group,words','A phrase is a group of words without both subject and finite verb. A clause has a subject and a verb.');
+T('Explain subject and verb agreement with two examples.','singular,plural,subject,verb','The verb agrees with its subject in number: “The boy reads.” “The boys read.”');
+T('List barriers to effective communication.','noise,language,distraction,attitude','Noise, language differences, distraction, poor listening, attitude, unclear message and unsuitable medium.');
+T('What are the four basic language skills?','listening,speaking,reading,writing','Listening, speaking, reading and writing. Listening and reading receive; speaking and writing produce.');
+T('Write a short formal letter opening to the Director, GST, requesting to see your script.','sir,request,yours,address,subject','Your address and date; the Director’s title and address; “Dear Sir/Ma,”; subject heading; polite request with your matric number and course; “Yours faithfully,” signature and name.');
+T('Explain summary writing in three steps.','read,main,own words,brief','Read to understand; note the main points; rewrite them briefly in your own words without examples or opinions.');
+window.COURSE={code:'GST 111',title:'📚 GST 111 · Communication in English',obj,essays,summary:[
+['Exam format','Section A: one essay of not more than 300 words. Sections B and C: answer all. Time: 2 hours.'],
+['Essay writing','Plan first. Introduction, body with one idea in each paragraph, conclusion. Keep to the word limit.'],
+['Comprehension','Read the questions, then the passage. Answer in full sentences, using only what the passage says.'],
+['Sentence structure','Simple, compound, complex, compound-complex. Count independent and dependent clauses.'],
+['Sentence function','Statement, question, command and exclamation.'],
+['Tenses','Continuous uses be + verb-ing. Perfect uses have or had + past participle. Perfect continuous uses have been + verb-ing.'],
+['Parts of speech','Noun names, pronoun replaces, verb acts, adjective describes nouns, adverb describes verbs, preposition shows relation, conjunction joins, interjection exclaims.']]};
+</script>
+<script src="engine.js"></script></body></html>
