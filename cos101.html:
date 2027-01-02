@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COS 101 · FUASK</title></head><body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const obj=[],essays=[];
+`The brain of the computer is the|CPU|monitor|keyboard|printer|It processes instructions.
+The part of the CPU that does arithmetic and comparisons is the|arithmetic logic unit|control unit|register|bus|It handles sums and logical tests.
+The part of the CPU that directs operations is the|control unit|arithmetic logic unit|cache|hard disk|It fetches and decodes instructions.
+Very fast small storage inside the CPU is a|register|hard disk|flash drive|DVD|It holds data being worked on.
+Fast memory between CPU and main memory is|cache|ROM disk|tape|modem|It keeps often used data close.
+Signals travel between computer parts on a|bus|compiler|protocol book|cursor|Buses carry data, addresses and control signals.
+First generation computers used|vacuum tubes|transistors|integrated circuits|microprocessors|They were large and hot.
+Second generation computers used|transistors|vacuum tubes|microprocessors|artificial intelligence|Transistors were smaller and more reliable.
+Third generation computers used|integrated circuits|vacuum tubes|transistors only|gears|Many components sat on one chip.
+Fourth generation computers used|microprocessors|vacuum tubes|punched wheels|relays|A whole CPU fits on a chip.
+The fifth generation is linked with|artificial intelligence|vacuum tubes|transistors|abacus|It aims at intelligent behaviour.
+Which is system software?|operating system|word processor|web game|photo editor|It runs the computer itself.
+Which is application software?|word processor|device driver|operating system|firmware|It helps the user do a task.
+Software stored permanently in hardware is|firmware|freeware|spyware|shareware|An example is the BIOS.
+Which is a function of an operating system?|memory management|printing money|manufacturing chips|writing laws|It also manages processes, files and devices.
+Machine language is made of|binary digits|English words|pictures|mnemonics only|The CPU reads it directly.
+Assembly language uses|mnemonics|only binary|natural speech|drawings|Such as ADD and MOV.
+A program that translates assembly to machine code is an|assembler|compiler of English|editor|browser|It works instruction by instruction.
+The rules for the structure of code are its|syntax|semantics|vocabulary|output|Breaking them gives syntax errors.
+The meaning of code is its|semantics|syntax|font|speed|A correct form can still mean the wrong thing.
+The words and symbols of a language form its|vocabulary|grammar|protocol|topology|For example keywords and operators.
+Which is a primitive data type?|integer|array|record|list of records|It is a basic built in type.
+Which is a composite data type?|array|integer|boolean|character|It groups several values.
+A signal that varies continuously is|analog|digital|binary|discrete|Digital uses separate values.
+Data in rows and columns is|structured|unstructured|analog|encrypted|A database table is an example.
+Which is unstructured data?|video|spreadsheet table|database table|fixed form fields|It has no fixed model.
+Data too large and fast for ordinary tools is|big data|firmware|a protocol|a topology|Known for volume, velocity and variety.
+Machine learning is|a part of artificial intelligence|larger than artificial intelligence|a kind of hardware|a network cable|It learns patterns from data.
+IoT refers to|everyday devices connected to share data|only supercomputers|a programming language|a type of memory|Smart meters and watches are examples.
+A blockchain is|a linked, shared record of transactions|a metal chain|a single private file|a type of screen|Blocks are linked by hashes.
+A computer network is|connected devices that share resources|one computer alone|a software licence|a data type|It allows communication.
+The smallest personal network around one person is|PAN|LAN|MAN|WAN|For example Bluetooth earphones.
+A network within a building or campus is a|LAN|PAN|WAN|internet only|It covers a limited area.
+The largest area is covered by a|WAN|PAN|LAN|bus|The internet is an example.
+Rules for communication between devices are a|protocol|topology|compiler|register|TCP/IP is an example.
+The arrangement of a network is its|topology|syntax|firmware|bandwidth|It can be physical or logical.
+A topology with all devices joined to a central device is|star|ring|bus|mesh|A switch is often the centre.
+A topology with one shared backbone cable is|bus|star|mesh|tree|A break in the backbone stops the network.
+A topology where devices form a closed loop is|ring|star|bus|tree|Data passes from node to node.
+A topology with many direct links between devices is|mesh|bus|ring|line|It is reliable but costly.
+The layout showing how data actually flows is the|logical topology|physical topology|data type|firmware|Physical is the cable layout.
+A diagram showing how data moves through a system is a|data flow diagram|topology only|circuit fuse|font table|It shows inputs, processes, stores and outputs.
+Protecting systems from attacks is|cybersecurity|software engineering|big data|multimedia|It guards confidentiality, integrity and availability.
+Disciplined design and maintenance of software is|software engineering|computer engineering|networking|data entry|It applies engineering methods.
+Joining hardware design with computing is|computer engineering|information technology|cybersecurity|linguistics|It builds processors and embedded systems.
+Using technology to meet an organisation's needs is|information technology|computer engineering|mathematics|physics|It installs and supports systems.
+A step by step method for solving a problem is an|algorithm|interface|operand|icon|It is a core idea of computer science.
+Hiding detail to focus on what matters is|abstraction|compilation|encryption|formatting|It is a core concept.
+One byte equals|8 bits|4 bits|16 bits|2 bits|A bit is 0 or 1.
+Which memory loses its contents without power?|RAM|ROM|hard disk|flash drive|RAM is volatile.
+The binary number 101 equals decimal|5|3|101|6|4 + 0 + 1 = 5.`.split('\n').forEach(l=>{const a=l.split('|'),p=obj.length%4,o=a.slice(2,5);o.splice(p,0,a[1]);obj.push([a[0],...o,p,a[5]])});
+const T=(q,k,s)=>essays.push({q,v:null,k:k.split(','),s});
+T('(Past 1a) List and explain five core concepts in computer science [5 marks]','algorithm,data,program,abstraction,system','1. Algorithm: ordered steps to solve a problem. 2. Data structure: a way of organising data. 3. Programming: writing instructions a computer follows. 4. Abstraction: hiding detail to focus on essentials. 5. Computer system: hardware and software working together.');
+T('(Past 1b) Explain the interrelationship between CS, IT, CE, Cybersecurity and SE [7 marks]','theory,hardware,secur,software,organi','CS gives the theory of computing. CE builds the hardware. SE designs and maintains reliable software. IT deploys and supports these for organisations. Cybersecurity protects all of them. Each depends on the others: software needs hardware, IT uses both, and security covers every layer.');
+T('(Past 1c) List four functions of an Operating System [3 marks]','process,memory,file,device','Process management, memory management, file management, device management. It also provides security and a user interface.');
+T('(Past 2a) List and briefly explain the five generations of computers [7 marks]','vacuum,transistor,integrated,microprocessor,intelligence','First (about 1940s–50s): vacuum tubes, large and hot. Second: transistors, smaller and faster. Third: integrated circuits. Fourth: microprocessors, leading to personal computers. Fifth: artificial intelligence and parallel processing.');
+T('(Past 2b) Distinguish Machine Learning from Artificial Intelligence [3 marks]','intelligen,subset,data,learn','AI is the broad aim of making machines perform tasks needing intelligence. Machine learning is a subset of AI in which systems learn patterns from data and improve without being told every rule.');
+T('(Past 2c) What is Big Data [3 marks]','large,volume,velocity,variety','Very large and complex data sets that ordinary tools cannot handle well, described by volume, velocity and variety.');
+T('(Past 2d) Briefly explain IoT devices [2 marks]','sensor,internet,connect,data','Physical devices with sensors and software that connect to a network to collect, send and act on data, such as smart watches.');
+T('(Past 3a) Briefly explain Blockchain Technology [5 marks]','block,hash,decentral,ledger,chang','A decentralised ledger copied across many computers. Records are grouped in blocks; each block holds the hash of the one before. Changing old data breaks the links, so it is very hard to alter.');
+T('(Past 3b) List and explain five components of the CPU [5 marks]','arithmetic,control,register,cache,bus','Arithmetic logic unit: calculations and comparisons. Control unit: directs operations. Registers: tiny fast storage. Cache: fast memory for frequent data. Internal buses: carry signals.');
+T('(Past 3c i) Differentiate composite and primitive data types','basic,single,array,group','Primitive: basic built in type holding one value, such as integer or boolean. Composite: built from several values, such as an array or record.');
+T('(Past 3c ii) Differentiate analog and digital data','continuous,discrete,binary,signal','Analog data varies continuously, such as a sound wave. Digital data takes separate values, stored as 0s and 1s.');
+T('(Past 3c iii) Differentiate structured and unstructured data','table,format,video,search','Structured data follows a fixed format such as tables, and is easy to search. Unstructured data has no fixed model, such as video and free text.');
+T('(Past 4a i) What is Firmware [2 marks]','software,hardware,permanent,rom','Software permanently stored in a hardware device, usually in ROM or flash, that controls it, such as BIOS.');
+T('(Past 4a ii) Describe the data flow process and explain each state [5 marks]','input,process,output,storage','Input: data enters. Processing: it is transformed. Storage: data is kept. Output: results are presented. Data moves along flows between them. Feedback may return output as input.');
+T('(Past 4b i) What is a network protocol [3 marks]','rule,communicat,data,device','An agreed set of rules for how devices format, send and receive data, for example TCP/IP and HTTP.');
+T('(Past 4b ii) Differentiate system and application software [3 marks]','operat,hardware,user,task','System software runs and manages hardware, such as the operating system. Application software helps users do tasks, such as a word processor.');
+T('(Past 4c) What is an Operating System [2 marks]','software,manage,hardware,user','System software that manages hardware and software resources and provides services and an interface for the user.');
+T('(Past 5a) What is a programming language; define grammar, vocabulary and semantics [5 marks]','instruction,rule,word,meaning','A formal language for giving a computer instructions. Grammar: rules for combining symbols. Vocabulary: its words and symbols. Semantics: the meaning of valid statements.');
+T('(Past 5b) Distinguish syntax and semantics [5 marks]','structure,rule,meaning,error','Syntax is the correct form of statements; a missing bracket is a syntax error. Semantics is meaning; code may be well formed yet do the wrong thing.');
+T('(Past 5c) Define machine language and assembly language [5 marks]','binary,mnemonic,assembler,low','Machine language: binary instructions the CPU runs directly. Assembly language: low level language using mnemonics like ADD, translated by an assembler.');
+T('(Past 6a) What is a computer network; list three importances [5 marks]','connect,share,communicat,resource','Two or more devices connected to exchange data. Importance: sharing resources, communication, and central storage and access to information.');
+T('(Past 6b) Differentiate PAN and LAN [5 marks]','person,building,range,device','PAN: around one person, a few metres, such as Bluetooth devices. LAN: within a home, school or building, more devices, using Ethernet or Wi-Fi, higher capacity and managed by an organisation or owner.');
+T('(Past 6c i) Define network topology [2 marks]','arrangement,device,link','The arrangement of devices and links in a network.');
+T('(Past 6c ii) Differentiate physical and logical topologies [3 marks]','cable,layout,data,flow','Physical topology is the actual layout of devices and cables. Logical topology is the path data follows, which can differ from the layout.');
+window.COURSE={code:'COS 101',title:'💻 COS 101 · Introduction to Computing',obj,essays,summary:[
+['Exam format','Answer question one and any three others in 3 hours.'],['Computing fields','CS is theory, CE is hardware, SE builds software, IT applies it, Cybersecurity protects it.'],['Generations','Vacuum tubes, transistors, integrated circuits, microprocessors, artificial intelligence.'],['CPU','Arithmetic logic unit, control unit, registers, cache and buses.'],['Software','System software runs the machine. Application software serves the user. Firmware lives in hardware. An operating system manages processes, memory, files and devices.'],['Data','Primitive or composite. Analog or digital. Structured or unstructured.'],['Languages','Machine is binary. Assembly uses mnemonics. Syntax is form, semantics is meaning.'],['Networks','PAN, LAN, MAN, WAN. Protocols are rules. Topologies: bus, star, ring, mesh, tree.'],['New technology','AI and machine learning, big data, IoT, blockchain.']]};
+</script>
+<script src="engine.js"></script></body></html>
