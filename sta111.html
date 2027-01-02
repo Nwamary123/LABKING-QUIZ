@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STA 111 · FUASK</title></head><body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const obj=[],essays=[];
+const r4=x=>+x.toFixed(4),fact=n=>n<2?1:n*fact(n-1),nPr=(n,r)=>fact(n)/fact(n-r),nCr=(n,r)=>nPr(n,r)/fact(r);
+function mc(q,a,w,why){a=r4(a);const u=[...new Set(w.map(r4))].filter(x=>x!==a).slice(0,3);for(let k=1;u.length<3;k++)if(!u.includes(r4(a+k*3)))u.push(r4(a+k*3));const p=obj.length%4;u.splice(p,0,a);obj.push([q,...u.map(String),p,why])}
+for(let n=4;n<12;n++)mc(`In how many ways can a head and a deputy be chosen from ${n} students?`,nPr(n,2),[nCr(n,2),n*n,2*n],`Order matters, so use a permutation.<br>First post: ${n} choices. Second post: ${n-1}.<br>${n} × ${n-1} = ${nPr(n,2)}.`);
+for(let n=5;n<15;n++)mc(`How many committees of 3 can be formed from ${n} people?`,nCr(n,3),[nPr(n,3),3*n,nCr(n,2)],`Order does not matter, so use a combination.<br>${n} × ${n-1} × ${n-2} = ${nPr(n,3)}.<br>Each committee was counted 6 times, so divide by 6: ${nCr(n,3)}.`);
+for(let k=0;k<10;k++){const d=[4+k,7+k,9+2*k,12+k,8+k],t=d.reduce((a,b)=>a+b);mc(`Find the mean of ${d.join(', ')}.`,t/5,[t/5+2,t/5-1,d[2]],`Mean = total ÷ number of values.<br>Total = ${t}, values = 5.<br>${t} ÷ 5 = ${r4(t/5)}.`)}
+for(let k=0;k<8;k++){const d=[15+k,3+k,22+k,8+k,11+k],s=[...d].sort((a,b)=>a-b);mc(`Find the median of ${d.join(', ')}.`,s[2],[d[2],s[1],s[3]],`Arrange in order first: ${s.join(', ')}.<br>The middle (3rd) value is ${s[2]}.`)}
+for(let k=1;k<9;k++){const p=k/10;mc(`The probability of rain is ${p}. Find the probability of no rain.`,1-p,[p,1+p,p/2],`An event and its complement add to 1.<br>1 − ${p} = ${r4(1-p)}.`)}
+for(let k=0;k<6;k++){const m=5+k;mc(`Find the mode of ${[2,m,3,m,9+k,m].join(', ')}.`,m,[2,3,9+k],`The mode is the value that occurs most often. ${m} appears three times.`)}
+const T=(q,k,s)=>essays.push({q,v:null,k:k.split(','),s}),N=(q,v,s)=>essays.push({q,v,s,tol:.005});
+T('(Past Q1) Explain: permutation, combination and probability, with formulas and examples.','order,arrang,select,likel,!','Permutation: an arrangement where order matters, nPr = n!/(n−r)!, e.g. 1st and 2nd prize. Combination: a selection where order does not matter, nCr = n!/(r!(n−r)!), e.g. a committee. Probability: how likely an event is, from 0 to 1; favourable ÷ total outcomes.');
+T('(Past Q1) Explain: random experiment, sample space and event.','outcome,known,set,subset','Random experiment: an action whose outcome cannot be known beforehand, e.g. tossing a coin. Sample space: the set of all outcomes, {H, T}. Event: a subset of the sample space, e.g. {H}.');
+T('(Past Q2a) Explain complements, intersections and unions with Venn diagrams and examples.','not,both,either,overlap,shade','Let S = {1,…,6}, A = even, B = above 3. Complement A′ = {1,3,5}: shade outside A. Intersection = {4,6}: shade the overlap. Union = {2,4,5,6}: shade both circles.');
+N('(Past Q2b) Marbles numbered 0 to 9. How many ways of 3 different digits can be formed without replacement?',720,'Order matters for digits: 10 × 9 × 8 = 720.');
+T('(Past Q3) A die is rolled. T: number is 3. G: four or greater. List T, G, T∩G, T∪G, T′ and (T∪G)′.','{3},4,5,6,empty,1,2','T = {3}. G = {4,5,6}. T∩G = empty. T∪G = {3,4,5,6}. T′ = {1,2,4,5,6}. (T∪G)′ = {1,2}.');
+N('(Past Q3c) Find P(T∪G) as a decimal.',.6667,'Four favourable outcomes out of six: 4 ÷ 6 = 0.6667.');
+N('(Past Q3c) Find P(T′) as a decimal.',.8333,'Five outcomes are not 3: 5 ÷ 6 = 0.8333.');
+T('(Past Q3d) Are T and G mutually exclusive? Explain.','yes,both,same time,zero','Yes. They cannot happen at the same time, because no number is both 3 and at least 4, so P(T∩G) = 0.');
+N('(Past Q3b) Choose 3 technical and 2 administrative staff from 12 technical and 9 administrative. How many ways?',7920,'12C3 = 220 and 9C2 = 36.<br>Both are needed, so multiply: 220 × 36 = 7920.');
+const tb='Table (takes / does not take supplements): No diploma 0.04/0.06, High school 0.06/0.44, Undergraduate 0.09/0.28, Graduate 0.01/0.02. ';
+[['high school diploma and takes',.06],['undergraduate degree and takes',.09],['takes supplements',.2],['does not take supplements',.8]].forEach(([w,v])=>N('(Past Q4a) '+tb+'Find P('+w+'). Type like 0.25.',v,'Read the cell for a joint event. For a total, add the column: takes = 0.04+0.06+0.09+0.01 = 0.20; does not take = 0.80. Answer: '+v+'.'));
+const sp='(Past Q4b) S = {m,n,q,r,s}; P(m)=0.18, P(n)=0.16, P(r)=0.24, P(s)=0.21; U={m,q,s}, V={n,q,r}. ';
+N(sp+'Find P(q).',.21,'All probabilities add to 1.<br>1 − 0.79 = 0.21.');N(sp+'Find P(U).',.6,'0.18 + 0.21 + 0.21 = 0.60.');N(sp+'Find P(V).',.61,'0.16 + 0.21 + 0.24 = 0.61.');
+T('(Past Q5a-c) Explain random variables, discrete and continuous.','number,outcome,count,range','A random variable gives a number to each outcome. Discrete: countable values, e.g. number of heads. Continuous: any value in a range, e.g. height.');
+T('(Past Q5d-e) Explain probability distribution and expected value.','probabilit,sum,1,average','A distribution lists each value with its probability; they add to 1. Expected value E(X) = sum of x × P(x), the long run average.');
+const dist='(Past Q6a) X (₦) 100, 200, 500, 1000, 1500, 2000 with P(x) 0.12, 0.18, 0.25, 0.20, 0.15, 0.10. ';
+N(dist+'Find the mean.',798,'x × P: 12, 36, 125, 200, 225, 200.<br>Sum = 798.');
+N(dist+'Find the variance.',371596,'E(X²) = 1200+7200+62500+200000+337500+400000 = 1008400.<br>Variance = 1008400 − 798² = 371596.');
+T('(Past Q6b) Explain the Binomial distribution: definition, assumptions, properties, formula and example.','trial,success,independent,np','Counts successes in n independent trials, two outcomes, same p. P(x) = nCx p^x (1−p)^(n−x). Mean np, variance np(1−p). Two heads in 3 tosses = 3 × 0.125 = 0.375.');
+T('(Past Q6b) Explain the Normal distribution: definition, properties, formula and example.','bell,symmetr,mean,standard','A continuous bell shaped curve, symmetrical, mean = median = mode, total area 1. z = (x − mean) ÷ SD. Mean 60, SD 10, x = 75 gives z = 1.5.');
+N('Practice: find the population variance of 2, 4, 6, 8, 10.',8,'Mean 6. Squared differences 16, 4, 0, 4, 16 = 40. 40 ÷ 5 = 8.');
+N('Practice: how many arrangements of 5 books on a shelf?',120,'5! = 120.');
+window.COURSE={code:'STA 111',title:'📊 STA 111 · Descriptive Statistics',obj,essays,summary:[
+['Exam format','Answer any FOUR of six questions in 3 hours.'],['Counting','Permutation when order matters; combination when it does not. AND means multiply.'],['Events','Complement: not. Intersection: both. Union: either. Mutually exclusive events cannot happen together.'],['Probability','Between 0 and 1. All outcomes add to 1. P(not A) = 1 − P(A).'],['Averages and spread','Mean: total ÷ count. Median: middle after ordering. Mode: most frequent. Variance: average squared distance from the mean.'],['Random variables','Discrete is counted; continuous is measured. Mean = sum of x × P(x). Variance = E(X²) − mean².'],['Distributions','Binomial: repeated yes or no trials. Normal: symmetrical bell curve.']]};
+</script>
+<script src="engine.js"></script></body></html>
